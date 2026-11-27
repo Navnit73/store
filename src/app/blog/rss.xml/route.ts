@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** RSS 2.0 feed of every published post. */
+/** RSS 2.0 feed sof every published post. */
 export function GET() {
   const items = getPosts()
     .map(
