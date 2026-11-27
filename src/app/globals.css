@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  /* Restrict the palette: only lime-600, lime-700, white, black and grey */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-lime-600: oklch(64.8% 0.2 131.684);
+  --color-lime-700: oklch(53.2% 0.157 131.589);
+
+  --color-gray-50: oklch(98.5% 0 0);
+  --color-gray-100: oklch(97% 0 0);
+  --color-gray-200: oklch(92.2% 0 0);
+  --color-gray-300: oklch(87% 0 0);
+  --color-gray-400: oklch(70.8% 0 0);
+  --color-gray-500: oklch(55.6% 0 0);
+  --color-gray-600: oklch(43.9% 0 0);
+  --color-gray-700: oklch(37.1% 0 0);
+  --color-gray-800: oklch(26.9% 0 0);
+  --color-gray-900: oklch(20.5% 0 0);
+  --color-gray-950: oklch(14.5% 0 0);
+
+  /* Semantic aliases */
+  --color-primary: var(--color-lime-600);
+  --color-primary-hover: var(--color-lime-700);
+
+  /* No shadows anywhere */
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-shadow-*: initial;
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --animate-fade-in: fade-in 0.4s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-white text-black font-sans;
+    -webkit-tap-highlight-color: transparent;
+    /* viewport-fit=cover: keep content clear of the notch in landscape. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  ::selection {
+    @apply bg-lime-600 text-white;
+  }
+
+  :focus-visible {
+    @apply rounded-md outline-2 outline-offset-2 outline-lime-600;
+  }
+
+  /* Let <details> animate to its natural height where the browser supports it. */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+}
+
+@layer components {
+  /* Markdown bodies (apps, blog, docs, legal pages). Same rhythm as the reference site's hand-written guides. */
+  .prose {
+    @apply leading-relaxed text-gray-700;
+  }
+  .prose > :first-child {
+    @apply mt-0;
+  }
+  .prose a {
+    @apply font-medium text-lime-700 underline-offset-4 hover:underline;
+  }
+  .prose h2 {
+    @apply mt-12 scroll-mt-24 text-2xl font-bold tracking-tight text-black sm:text-3xl;
+  }
+  .prose h3 {
+    @apply mt-8 scroll-mt-24 text-xl font-bold tracking-tight text-black;
+  }
+  .prose h4 {
+    @apply mt-6 font-semibold text-black;
+  }
+  .prose p,
+  .prose ul,
+  .prose ol,
+  .prose blockquote,
+  .prose pre,
+  .prose table {
+    @apply mt-4;
+  }
+  .prose ul {
+    @apply list-disc pl-6;
+  }
+  .prose ol {
+    @apply list-decimal pl-6;
+  }
+  .prose li {
+    @apply mt-2;
+  }
+  .prose li::marker {
+    @apply text-lime-600;
+  }
+  .prose strong {
+    @apply font-semibold text-black;
+  }
+  .prose blockquote {
+    @apply rounded-r-xl border-l-4 border-lime-600 bg-gray-50 px-5 py-3 text-gray-600;
+  }
+  .prose hr {
+    @apply my-10 border-gray-200;
+  }
+  .prose img {
+    @apply mt-6 rounded-xl border border-gray-200;
+  }
+  .prose table {
+    @apply block w-full overflow-x-auto text-left text-sm sm:table sm:text-base;
+  }
+  .prose thead {
+    @apply text-gray-500;
+  }
+  .prose tr {
+    @apply border-b border-gray-200;
+  }
+  .prose th,
+  .prose td {
+    @apply px-3 py-3 align-top;
+  }
+  .prose th {
+    @apply font-medium;
+  }
+  .prose :not(pre) > code {
+    @apply rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.9em] text-black;
+  }
+  .prose pre {
+    @apply overflow-x-auto rounded-xl bg-gray-950 p-4 font-mono text-sm leading-relaxed text-gray-100;
+  }
+
+  /* A fine dot grid for hero and CTA backdrops. Colour comes from --dot so it works on light and dark cards. */
+  .bg-dots {
+    background-image: radial-gradient(var(--dot, oklch(0% 0 0 / 0.07)) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Soft lime light behind a hero or CTA. Pure colour, no shadow. */
+  .bg-glow {
+    background-image: radial-gradient(60% 55% at 50% 0%, oklch(64.8% 0.2 131.684 / 0.16), transparent 70%);
+  }
+
+  /* A thin lime-to-grey edge for premium cards, drawn as a padded gradient behind the card. */
+  .edge-lime {
+    background: linear-gradient(160deg, oklch(64.8% 0.2 131.684 / 0.55), oklch(92.2% 0 0) 45%, oklch(92.2% 0 0));
+  }
+
+  /* Smooth accordion on browsers that support ::details-content; others open instantly. */
+  .faq-item::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* Sections rise in as they scroll into view. CSS only, so it costs no JavaScript and is skipped where unsupported. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

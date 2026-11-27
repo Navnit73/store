@@ -1,0 +1,27 @@
+---
+title: Activate your licence
+description: Paste your licence key to unlock every tool, and move it to a new Mac.
+section: Getting started
+order: 2
+updated: 2026-11-24
+---
+
+## Find your key
+
+Your licence key arrives by email from Dodo Payments right after checkout. Search your inbox for **MyMacStorage licence key**, and check spam or promotions if it isn't there.
+
+## Activate
+
+1. Open MyMacStorage.
+2. Click **Enter licence key** in the welcome window, or choose **MyMacStorage → Licence…** from the menu bar.
+3. Paste the key and click **Activate**.
+
+Only the key is checked online. Your files and filenames never leave your Mac.
+
+## Moving to a new Mac
+
+Deactivate on the old Mac from **MyMacStorage → Licence… → Deactivate**, then activate on the new one. Lost access to the old Mac? Email support with your key and we'll reset it.
+
+## Windows
+
+The same key activates the Windows version.
