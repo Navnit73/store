@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import { CountryProvider } from "@/components/price";
 import { brand } from "@/config/brand";
 import "./globals.css";
@@ -46,6 +47,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <CountryProvider>{children}</CountryProvider>
+        {/* Microsoft Clarity. Production only so local dev sessions don't pollute recordings. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script id="ms-clarity" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zkaea24j1x");`}
+          </Script>
+        )}
       </body>
     </html>
   );
