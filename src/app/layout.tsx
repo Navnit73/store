@@ -24,9 +24,14 @@ export const metadata: Metadata = {
     title,
     description: brand.description,
     locale: brand.locale,
-    images: [{ url: brand.ogImage, width: 1200, height: 630, alt: brand.name }],
+    images: [{ url: brand.ogImage, width: 1200, height: 630, type: "image/jpeg", alt: `${brand.name} — ${brand.tagline}` }],
   },
-  twitter: { card: "summary_large_image", title, description: brand.description, images: [brand.ogImage] },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: brand.description,
+    images: [{ url: brand.ogImage, width: 1200, height: 630, type: "image/jpeg", alt: `${brand.name} — ${brand.tagline}` }],
+  },
 };
 
 export const viewport: Viewport = {

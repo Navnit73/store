@@ -10,15 +10,26 @@ const base =
 export function BuyButton({ app, className = "", label }: { app: AppEntry; className?: string; label?: string }) {
   if (app.status === "coming-soon") {
     return (
-      <span aria-disabled className={`${base} cursor-not-allowed bg-gray-100 text-gray-500 ring-1 ring-gray-200 ring-inset ${className}`}>
+      <span aria-disabled="true" className={`${base} cursor-not-allowed bg-gray-100 text-gray-600 ring-1 ring-gray-200 ring-inset ${className}`}>
         <Clock className="size-4" />
         Coming soon
       </span>
     );
   }
   if (app.pricing.type === "free") {
+    if (!app.downloadUrl) {
+      return (
+        <span aria-disabled="true" className={`${base} cursor-not-allowed bg-gray-100 text-gray-600 ring-1 ring-gray-200 ring-inset ${className}`}>
+          <Download className="size-4" />
+          Download unavailable
+        </span>
+      );
+    }
     return (
-      <a href={app.downloadUrl ?? "#"} className={`${base} bg-lime-600 text-white hover:bg-lime-700 active:bg-lime-700 ${className}`}>
+      <a
+        href={app.downloadUrl}
+        className={`${base} bg-lime-600 text-white ring-1 ring-lime-700/30 ring-inset hover:bg-lime-700 active:bg-lime-700 ${className}`}
+      >
         <Download className="size-4" />
         {label ?? "Download free"}
       </a>

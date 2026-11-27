@@ -35,16 +35,17 @@ export default function DocsIndex() {
 
       <PageBody className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
         <div className="space-y-6">
+          {apps.length === 0 && <p className="text-gray-500">No documentation guides yet.</p>}
           {apps.map(({ app, sections }) => (
             <section key={app.slug} className="rounded-3xl bg-white p-6 ring-1 ring-gray-200 sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
+                <Link href={`/apps/${app.slug}/docs`} className="group flex items-center gap-4">
                   <AppIcon name={app.name} icon={app.icon} />
                   <div>
-                    <h2 className="text-2xl font-bold tracking-tight">{app.name}</h2>
+                    <h2 className="text-2xl font-bold tracking-tight transition-colors group-hover:text-lime-700">{app.name}</h2>
                     <p className="text-sm text-gray-500">{app.tagline}</p>
                   </div>
-                </div>
+                </Link>
                 <Link
                   href={`/apps/${app.slug}/docs`}
                   className="group inline-flex items-center gap-1.5 rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-lime-600 hover:text-white"
@@ -63,13 +64,13 @@ export default function DocsIndex() {
                         <li key={d.slug}>
                           <Link
                             href={`/apps/${app.slug}/docs/${d.slug}`}
-                            className="group flex items-start justify-between gap-3 rounded-2xl bg-gray-100 p-4 transition-colors hover:bg-white hover:ring-1 hover:ring-gray-200"
+                            className="group flex items-start justify-between gap-3 rounded-2xl bg-gray-100 p-4 ring-1 ring-transparent transition-colors ring-inset hover:bg-white hover:ring-gray-200"
                           >
                             <span>
-                              <span className="block font-semibold group-hover:text-lime-700">{d.title}</span>
+                              <span className="block font-semibold transition-colors group-hover:text-lime-700">{d.title}</span>
                               <span className="mt-1 block text-sm leading-relaxed text-gray-600">{d.description}</span>
                             </span>
-                            <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-gray-400 group-hover:text-lime-700" />
+                            <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-gray-400 transition-colors group-hover:text-lime-700" />
                           </Link>
                         </li>
                       ))}

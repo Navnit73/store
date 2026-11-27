@@ -4,6 +4,7 @@ tagline: The folder icon app for Mac. Design, apply and back up in seconds.
 description: FolderStudio is a macOS folder icon app and icon maker. Pick from 322 built-in folder icons, add emoji or SVG emblems, or turn your own photos into folder icons, then apply them to any folder in Finder. Pay once.
 category: Customization
 icon: /apps/folderstudio.png
+ogImage: /og/folderstudio.jpg
 version: "1.0"
 requirements: macOS 14 Sonoma or later
 architectures: [Apple silicon, Intel]

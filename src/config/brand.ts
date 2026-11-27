@@ -26,9 +26,8 @@ export const brand = {
   /** Year the studio started, for the footer copyright. */
   founded: 2026,
   locale: "en_US",
-  /** Default social preview image. Apps and posts can set their own. */
-  ogImage:
-    "https://res.cloudinary.com/dipzpwbbk/image/upload/c_crop,x_0,y_0,w_2460,h_1633/c_fill,g_north,w_1200,h_630/v1793287028/overview_lfyfha.jpg",
+  /** Default social preview image (1200×630). Apps and posts can set their own. */
+  ogImage: "/og/macnestt.jpg",
   /** Other profiles of the studio, for Organization.sameAs. */
   sameAs: [] as string[],
   nav: [

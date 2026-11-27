@@ -35,6 +35,8 @@ export type AppEntry = {
   category: string;
   /** Path or URL of the app icon. Without one, a monogram tile is drawn. */
   icon: string | null;
+  /** Optional custom 1200×630 social share image (under /public or absolute URL). Falls back to dynamic opengraph-image. */
+  ogImage: string | null;
   version: string | null;
   /** e.g. "macOS 14 Sonoma or later". */
   requirements: string | null;
@@ -114,6 +116,7 @@ function mdFiles(dir: string) {
   return fs
     .readdirSync(dir)
     .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
+    .sort((a, b) => a.localeCompare(b))
     .map((f) => ({ slug: f.replace(/\.md$/, ""), file: path.join(dir, f) }));
 }
 
@@ -151,6 +154,7 @@ function parseApp(slug: string, file: string): AppEntry {
     description: str(data.description, str(data.tagline)),
     category: str(data.category, "Utilities"),
     icon: optStr(data.icon),
+    ogImage: optStr(data.ogImage),
     version: optStr(data.version),
     requirements: optStr(data.requirements),
     architectures: list<string>(data.architectures),
@@ -292,8 +296,11 @@ export function docSections(app: string) {
 
 // Pages and FAQ --------------------------------------------------------------------------------------------------
 
+let pagesCache: PageEntry[] | undefined;
+
 export function getPages(): PageEntry[] {
-  return mdFiles(path.join(ROOT, "pages")).map(({ slug, file }) => {
+  if (!CACHE) pagesCache = undefined;
+  pagesCache ??= mdFiles(path.join(ROOT, "pages")).map(({ slug, file }) => {
     const { data, body } = read(file);
     return {
       slug,
@@ -303,15 +310,20 @@ export function getPages(): PageEntry[] {
       body,
     };
   });
+  return pagesCache;
 }
 
 export function getPage(slug: string) {
   return getPages().find((p) => p.slug === slug) ?? null;
 }
 
+let faqCache: { intro: string; groups: FaqGroup[] } | undefined;
+
 export function getSiteFaq(): { intro: string; groups: FaqGroup[] } {
+  if (!CACHE) faqCache = undefined;
+  if (faqCache) return faqCache;
   const file = path.join(ROOT, "faq.md");
-  if (!fs.existsSync(file)) return { intro: "", groups: [] };
+  if (!fs.existsSync(file)) return (faqCache = { intro: "", groups: [] });
   const { data, body } = read(file);
-  return { intro: body, groups: list<FaqGroup>(data.groups) };
+  return (faqCache = { intro: body, groups: list<FaqGroup>(data.groups) });
 }

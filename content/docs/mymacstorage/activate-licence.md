@@ -20,7 +20,7 @@ Only the key is checked online. Your files and filenames never leave your Mac.
 
 ## Moving to a new Mac
 
-Deactivate on the old Mac from **MyMacStorage → Licence… → Deactivate**, then activate on the new one. Lost access to the old Mac? Email support with your key and we'll reset it.
+Deactivate on the old Mac from **MyMacStorage → Licence… → Deactivate**, then activate on the new one. Lost access to the old Mac? Email [support@macnestt.com](mailto:support@macnestt.com) with your key and we'll reset it.
 
 ## Windows
 

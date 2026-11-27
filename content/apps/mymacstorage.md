@@ -4,6 +4,7 @@ tagline: Disk cleanup for Mac, done safely.
 description: A native Mac storage cleaner and disk space analyzer. One scan shows exactly what fills your disk, then clears caches, duplicates and app leftovers to the Trash, so every cleanup is undoable.
 category: Storage & Cleanup
 icon: /apps/mymacstorage.svg
+ogImage: /og/mymacstorage.jpg
 version: "1.4"
 requirements: macOS 14 Sonoma or later
 architectures: [Apple silicon, Intel]
@@ -35,7 +36,7 @@ pricing:
     SZ: { currency: CHF, amount: 14.99, text: "CHF 14.99" }
 
 checkout:
-  # Env var that holds the Dodo product ID (pdt_...). Kept out of content so test and live IDs can differ.
+  # Live-mode Dodo product ID (pdt_...). Add testProductId for test mode.
   productId: pdt_0Nqvy4mDb5SWJiiPvz12m
 
 highlights:
@@ -67,12 +68,20 @@ features:
 screenshots:
   - src: https://res.cloudinary.com/dipzpwbbk/image/upload/c_crop,x_0,y_0,w_2460,h_1633/v1793287028/overview_lfyfha.jpg
     alt: The Overview screen showing disk usage by category
+    width: 2460
+    height: 1633
   - src: https://res.cloudinary.com/dipzpwbbk/image/upload/c_crop,x_0,y_5,w_2468,h_1644/v1793287591/space_sfc3mo.jpg
     alt: The Space tool listing the largest files and folders
+    width: 2468
+    height: 1644
   - src: https://res.cloudinary.com/dipzpwbbk/image/upload/v1793287712/cleanup_jxvrl2.jpg
     alt: Cleanup grouping caches, build files and installers
+    width: 2460
+    height: 1633
   - src: https://res.cloudinary.com/dipzpwbbk/image/upload/c_crop,x_0,y_6,w_2478,h_1645/v1793287842/application_gbl72t.jpg
     alt: Applications with their full size and leftovers
+    width: 2478
+    height: 1645
 
 faqs:
   - q: Will it delete anything without asking?
@@ -82,7 +91,7 @@ faqs:
   - q: Does it upload my files or filenames?
     a: No. Scanning, hashing and duplicate matching all run on your Mac. Only your licence key is checked online.
   - q: Is there a free trial?
-    a: No. MyMacStorage costs $14.99 once, with no trial and no subscription, and a 7-day refund if it isn't for you.
+    a: No. MyMacStorage costs $14.99 once, with no trial and no subscription, and a 2-day refund if it isn't for you.
   - q: Can I use one licence on Windows too?
     a: Yes. One key works with both the Mac and Windows versions.
   - q: Which Macs are supported?

@@ -6,6 +6,16 @@ import { DEFAULT_COUNTRY, type LocalPrice } from "./pricing";
 /** Google shows roughly 60 characters of a title; past that the brand suffix only gets cut off. */
 const MAX_TITLE = 60;
 
+const toAbsoluteImage = (url: string) => (url.startsWith("http") ? url : absoluteUrl(url));
+
+function imageMimeType(url: string) {
+  const clean = url.split(/[?#]/)[0].toLowerCase();
+  if (clean.endsWith(".jpg") || clean.endsWith(".jpeg")) return "image/jpeg";
+  if (clean.endsWith(".png")) return "image/png";
+  if (clean.endsWith(".webp")) return "image/webp";
+  return undefined;
+}
+
 /** Metadata for any page: title, description, canonical and social tags in one place. */
 export function pageMetadata({
   title,
@@ -31,8 +41,12 @@ export function pageMetadata({
   const suffixed = `${title} | ${brand.titleSuffix}`;
   // Keep the brand suffix only when it fits, so long keyword titles aren't truncated in results.
   const fullTitle = title.includes(brand.titleSuffix) || suffixed.length > MAX_TITLE ? title : suffixed;
-  // Pages with an opengraph-image route of their own leave `image` unset so the generated one is used.
-  const images = image === undefined ? [{ url: brand.ogImage, width: 1200, height: 630, alt: brand.name }] : image ? [image] : undefined;
+  // Pages with an opengraph-image route of their own pass `image: null` so the generated one is used.
+  const imageUrl = image === undefined ? brand.ogImage : image;
+  const mimeType = imageUrl ? imageMimeType(imageUrl) : undefined;
+  const images = imageUrl
+    ? [{ url: imageUrl, width: 1200, height: 630, ...(mimeType && { type: mimeType }), alt: fullTitle }]
+    : undefined;
   return {
     title: { absolute: fullTitle },
     description,
@@ -47,7 +61,8 @@ export function pageMetadata({
       description,
       locale: brand.locale,
       ...(images && { images }),
-      ...(type === "article" && { publishedTime, modifiedTime }),
+      ...(type === "article" && publishedTime && { publishedTime }),
+      ...(type === "article" && modifiedTime && { modifiedTime }),
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, ...(images && { images }) },
   };
@@ -202,7 +217,7 @@ export function softwareNode(app: AppEntry) {
     ...(app.size && { fileSize: app.size }),
     datePublished: isoDateTime(app.released),
     dateModified: isoDateTime(app.updated),
-    image: absoluteUrl(`/apps/${app.slug}/opengraph-image`),
+    image: app.ogImage ? toAbsoluteImage(app.ogImage) : absoluteUrl(`/apps/${app.slug}/opengraph-image`),
     ...(app.screenshots.length && { screenshot: app.screenshots.map((s) => (s.src.startsWith("http") ? s.src : absoluteUrl(s.src))) }),
     author: { "@id": `${brand.url}/#organization` },
     publisher: { "@id": `${brand.url}/#organization` },
@@ -229,12 +244,13 @@ export function articleNode({
   image?: string | null;
 }) {
   const url = absoluteUrl(path);
+  const resolvedImage = image ? toAbsoluteImage(image) : absoluteUrl(`${path}/opengraph-image`);
   return {
     "@type": "BlogPosting",
     "@id": `${url}#article`,
     headline,
     description,
-    image: image ?? absoluteUrl(`${path}/opengraph-image`),
+    image: resolvedImage,
     datePublished: isoDateTime(published),
     dateModified: isoDateTime(updated),
     author: { "@type": "Organization", name: author, url: brand.url },

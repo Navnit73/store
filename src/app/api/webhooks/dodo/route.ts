@@ -25,8 +25,16 @@ export async function POST(request: Request) {
   const body = await request.text();
   const webhookId = request.headers.get("webhook-id") ?? "";
 
-  // Outside the try: a missing API key should surface as a 500, not pass for a bad signature.
+  // Outside the try: missing credentials should surface as a 500, not pass for a bad signature.
   const client = dodo();
+  if (!process.env.DODO_PAYMENTS_WEBHOOK_KEY) {
+    await log.error("DODO_PAYMENTS_WEBHOOK_KEY is not set");
+    return Response.json({ error: "Webhook secret is not configured" }, { status: 500 });
+  }
+  if (!webhookId) {
+    await log.warn("Rejected webhook without webhook-id header");
+    return Response.json({ error: "Invalid signature" }, { status: 401 });
+  }
   let event;
   try {
     event = client.webhooks.unwrap(body, {
@@ -151,6 +159,7 @@ async function attachEarlyGrant(payment: Payment) {
 
   for (const grant of grants) {
     if (grant.status !== "Delivered" || !grant.license_key) continue;
+    if (grant.payment_id && grant.payment_id !== payment.payment_id) continue;
     if (await orders.findOne({ grantId: grant.id })) continue;
     await markFulfilled(order._id, grant);
     return;
@@ -167,19 +176,21 @@ async function recordLicence(grant: EntitlementGrant) {
   // Dodo can send both entitlement_grant.created and .delivered for one grant.
   if (await orders.findOne({ grantId: grant.id })) return;
 
-  // The grant doesn't name its payment, so it belongs to this customer's newest paid order still waiting for a
-  // licence. If payment.succeeded hasn't arrived yet, no order matches; attachEarlyGrant links it later.
-  const order = await orders.findOne({ customerId: grant.customer_id, status: "paid" }, { sort: { createdAt: -1 } });
+  // Match the exact payment when Dodo includes payment_id; fall back to this customer's newest paid order otherwise.
+  // If payment.succeeded hasn't arrived yet, no order matches; attachEarlyGrant links it later.
+  const order = grant.payment_id
+    ? await orders.findOne({ paymentId: grant.payment_id, status: "paid" })
+    : await orders.findOne({ customerId: grant.customer_id, status: "paid" }, { sort: { createdAt: -1 } });
   if (!order) {
-    await log.info("Licence issued before its payment was recorded", { grantId: grant.id });
+    await log.info("Licence issued before its payment was recorded", { grantId: grant.id, paymentId: grant.payment_id ?? null });
     return;
   }
   await markFulfilled(order._id, grant);
 }
 
 async function markFulfilled(orderId: ObjectId, grant: EntitlementGrant) {
-  await (await collection("orders")).updateOne(
-    { _id: orderId },
+  const result = await (await collection("orders")).updateOne(
+    { _id: orderId, status: "paid" },
     {
       $set: {
         status: "fulfilled",
@@ -189,5 +200,7 @@ async function markFulfilled(orderId: ObjectId, grant: EntitlementGrant) {
       },
     },
   );
-  await log.info("Licence issued", { orderId: orderId.toString(), grantId: grant.id });
+  if (result.modifiedCount > 0) {
+    await log.info("Licence issued", { orderId: orderId.toString(), grantId: grant.id });
+  }
 }

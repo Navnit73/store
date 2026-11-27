@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import { AppCard } from "@/components/app-card";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Markdown, TableOfContents } from "@/components/markdown";
@@ -48,10 +49,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     articleNode({ path, headline: post.title, description: post.description, published: post.date, updated: post.updated, author: post.author, image: post.cover }),
   ];
 
+  const hasToc = rendered.headings.length >= 2;
+  const hasSidebar = hasToc || Boolean(app);
+
   return (
     <PageShell graph={graph}>
-      <div className="px-5 pt-24 pb-16 sm:px-8 lg:px-10 sm:pt-28 sm:pb-20">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div className="px-5 pt-24 pb-16 sm:px-8 sm:pt-28 sm:pb-20 lg:px-10">
+        <div className={`mx-auto grid max-w-6xl gap-12 ${hasSidebar ? "lg:grid-cols-[minmax(0,1fr)_260px]" : ""}`}>
           <article className="mx-auto w-full max-w-3xl min-w-0">
             <Breadcrumbs trail={trail} current={post.title} />
             <h1 className="mt-4 text-4xl font-bold tracking-tight text-balance sm:text-5xl">{post.title}</h1>
@@ -85,27 +89,32 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             </div>
           </article>
 
-          <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
-            <div className="hidden lg:block">
-              <TableOfContents rendered={rendered} />
-            </div>
-            {app && (
-              <div>
-                <p className="mb-3 text-sm font-semibold">The app in this post</p>
-                <AppCard app={app} />
-              </div>
-            )}
-          </aside>
+          {hasSidebar && (
+            <aside className={`space-y-8 lg:sticky lg:top-28 lg:self-start ${!app ? "hidden lg:block" : ""}`}>
+              {hasToc && (
+                <div className="hidden lg:block">
+                  <TableOfContents rendered={rendered} />
+                </div>
+              )}
+              {app && (
+                <div>
+                  <p className="mb-3 text-sm font-semibold">The app in this post</p>
+                  <AppCard app={app} />
+                </div>
+              )}
+            </aside>
+          )}
         </div>
       </div>
 
       {more.length > 0 && (
-        <section className="border-t border-gray-200 px-5 py-14 sm:px-8 lg:px-10 sm:py-20">
+        <section className="border-t border-gray-200 px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
           <div className="mx-auto max-w-6xl">
             <div className="flex items-end justify-between gap-4">
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Keep reading</h2>
-              <Link href="/blog" className="text-sm font-medium text-lime-700 underline-offset-4 hover:underline">
-                All articles &rarr;
+              <Link href="/blog" className="group inline-flex items-center gap-1.5 text-sm font-medium text-lime-700 underline-offset-4 hover:underline">
+                All articles
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
             <div className="mt-8 grid gap-4 md:grid-cols-3">

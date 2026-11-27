@@ -39,8 +39,8 @@ export function PricingCard({ app }: { app: AppEntry }) {
           <p className="text-sm font-semibold text-gray-500">Everything included</p>
           <ul className="mt-4 flex flex-col gap-3.5">
             {perks.map((perk) => (
-              <li key={perk} className="flex items-center gap-3">
-                <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-lime-600 text-white">
+              <li key={perk} className="flex items-start gap-3">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-lime-600 text-white">
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 {perk}

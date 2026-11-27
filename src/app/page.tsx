@@ -77,7 +77,15 @@ export default function Home() {
         title="Pay-once Mac utilities for storage and Finder."
         subtitle="Each app solves one problem on your Mac, solves it properly, and is yours after a single payment."
       >
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            apps.length === 1
+              ? "mx-auto max-w-lg"
+              : apps.length === 2
+                ? "mx-auto grid max-w-4xl gap-4 sm:grid-cols-2"
+                : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          }
+        >
           {apps.map((app) => (
             <AppCard key={app.slug} app={app} />
           ))}
@@ -93,15 +101,16 @@ export default function Home() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <Link href="/blog" className="font-medium text-lime-700 underline-offset-4 hover:underline">
-              All articles &rarr;
+            <Link href="/blog" className="group inline-flex items-center gap-1.5 font-medium text-lime-700 underline-offset-4 hover:underline">
+              All articles
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </Section>
       )}
       {faqs.length > 0 && (
-        <section id="faq" className="px-5 py-14 sm:px-8 lg:px-10 sm:py-20 lg:py-24">
-          <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+        <section id="faq" className="px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
+          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
             <div className="reveal text-center lg:sticky lg:top-28 lg:self-start lg:text-left">
               <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-lime-700 uppercase sm:mb-4 sm:text-sm">
                 <span aria-hidden className="h-px w-5 bg-lime-600 lg:hidden" />
@@ -190,12 +199,12 @@ function Hero({ apps }: { apps: ReturnType<typeof getApps> }) {
               <li key={app.slug}>
                 <Link
                   href={`/apps/${app.slug}`}
-                  className="flex items-center gap-3 rounded-2xl bg-white/80 py-2 pr-4 pl-2 text-left ring-1 ring-gray-200 backdrop-blur transition-colors hover:ring-lime-600"
+                  className="group flex items-center gap-3 rounded-2xl bg-white/80 py-2 pr-4 pl-2 text-left ring-1 ring-gray-200 backdrop-blur transition-colors hover:bg-white hover:ring-lime-600"
                 >
                   <AppIcon name={app.name} icon={app.icon} size="sm" />
                   <span>
-                    <span className="block text-sm font-semibold">{app.name}</span>
-                    <span className="block text-xs text-gray-500">{app.category}</span>
+                    <span className="block text-sm font-semibold transition-colors group-hover:text-lime-700">{app.name}</span>
+                    <span className="block text-xs text-gray-600">{app.category}</span>
                   </span>
                 </Link>
               </li>
@@ -215,10 +224,10 @@ function Promises() {
     { value: `${brand.refundDays} days`, label: "to ask for a refund" },
   ];
   return (
-    <section aria-label="At a glance" className="px-5 pt-12 sm:px-8 lg:px-10 sm:pt-16">
-      <dl className="reveal mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-gray-200 ring-1 ring-gray-200 md:grid-cols-4">
+    <section aria-label="At a glance" className="px-5 pt-12 sm:px-8 sm:pt-16 lg:px-10">
+      <dl className="reveal mx-auto grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-2xl bg-gray-200 ring-1 ring-gray-200 md:grid-cols-4">
         {stats.map(({ value, label }) => (
-          <div key={label} className="flex flex-col gap-1 bg-white px-5 py-5 text-center sm:px-8 lg:px-10 sm:py-7">
+          <div key={label} className="flex flex-col gap-1 bg-white px-5 py-5 text-center sm:px-8 sm:py-7 lg:px-10">
             <dt className="order-2 text-xs leading-snug text-pretty text-gray-500 sm:text-sm">{label}</dt>
             <dd className="order-1 text-3xl font-bold tracking-tight tabular-nums sm:text-4xl">{value}</dd>
           </div>
@@ -274,8 +283,12 @@ function UseCases({ apps }: { apps: ReturnType<typeof getApps> }) {
                 {app.status === "coming-soon" ? "Coming soon" : <Price prices={app.pricing.prices} />}
                 {app.status !== "coming-soon" && app.pricing.type !== "free" && <span className="font-normal text-gray-500"> once</span>}
               </span>
-              <Link href={`/apps/${app.slug}`} className="font-medium text-lime-700 underline-offset-4 hover:underline">
-                See {app.name} &rarr;
+              <Link
+                href={`/apps/${app.slug}`}
+                className="group inline-flex items-center gap-1 font-medium text-lime-700 underline-offset-4 hover:underline"
+              >
+                See {app.name}
+                <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
           </article>

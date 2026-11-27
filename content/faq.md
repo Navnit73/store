@@ -19,7 +19,7 @@ groups:
   - title: Refunds
     items:
       - q: What is your refund policy?
-        a: If an app isn't right for you, email us within 7 days of purchase for a full refund. No questions asked.
+        a: If an app isn't right for you, email us within 2 days of purchase for a full refund. No questions asked.
   - title: Privacy & support
     items:
       - q: Do your apps upload my files?

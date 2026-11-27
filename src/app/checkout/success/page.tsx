@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CircleCheck } from "lucide-react";
+import { ArrowRight, CircleCheck } from "lucide-react";
 import { AppIcon } from "@/components/app-icon";
 import { PageShell } from "@/components/page-shell";
 import { brand } from "@/config/brand";
 import { getApp, getDocs } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Thanks for your purchase",
   description: "Your download link and licence key are on their way to your inbox.",
-  robots: { index: false, follow: false },
-};
+  path: "/checkout/success",
+  noindex: true,
+});
 
 // Dodo sends the buyer here after checkout. The redirect proves nothing, so this page only says what happens next;
 // Dodo emails the receipt, download and licence key once the payment is confirmed.
@@ -47,15 +49,19 @@ export default async function CheckoutSuccessPage({ searchParams }: PageProps<"/
           </ol>
           {install && app && (
             <p className="mt-6">
-              <Link href={`/apps/${app.slug}/docs/${install.slug}`} className="font-medium text-lime-700 underline-offset-4 hover:underline">
-                Read the {install.title.toLowerCase()} guide &rarr;
+              <Link
+                href={`/apps/${app.slug}/docs/${install.slug}`}
+                className="group inline-flex items-center gap-1.5 font-medium text-lime-700 underline-offset-4 hover:underline"
+              >
+                Read the installation guide
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </p>
           )}
           <h2 className="mt-8 text-xl font-bold tracking-tight">No email yet?</h2>
           <p className="mt-3 leading-relaxed text-gray-700">
             Check your spam or promotions folder. If it hasn&rsquo;t arrived after 10 minutes, email{" "}
-            <a href={`mailto:${brand.supportEmail}`} className="font-medium text-lime-700 hover:underline">
+            <a href={`mailto:${brand.supportEmail}`} className="font-medium text-lime-700 underline-offset-4 hover:underline">
               {brand.supportEmail}
             </a>{" "}
             from the address you paid with and we&rsquo;ll send it again.

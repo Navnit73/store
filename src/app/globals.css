@@ -89,7 +89,7 @@
     @apply mt-0;
   }
   .prose a {
-    @apply font-medium text-lime-700 underline-offset-4 hover:underline;
+    @apply font-medium text-lime-700 underline decoration-lime-700/40 underline-offset-4 transition-colors hover:decoration-lime-700;
   }
   .prose h2 {
     @apply mt-12 scroll-mt-24 text-2xl font-bold tracking-tight text-black sm:text-3xl;
@@ -117,6 +117,9 @@
   .prose li {
     @apply mt-2;
   }
+  .prose li > p:first-child {
+    @apply mt-0;
+  }
   .prose li::marker {
     @apply text-lime-600;
   }
@@ -124,7 +127,10 @@
     @apply font-semibold text-black;
   }
   .prose blockquote {
-    @apply rounded-r-xl border-l-4 border-lime-600 bg-gray-50 px-5 py-3 text-gray-600;
+    @apply rounded-r-xl border-l-4 border-lime-600 bg-gray-50 px-5 py-3.5 text-gray-600;
+  }
+  .prose blockquote > :first-child {
+    @apply mt-0;
   }
   .prose hr {
     @apply my-10 border-gray-200;
@@ -136,7 +142,7 @@
     @apply block w-full overflow-x-auto text-left text-sm sm:table sm:text-base;
   }
   .prose thead {
-    @apply text-gray-500;
+    @apply text-gray-600;
   }
   .prose tr {
     @apply border-b border-gray-200;
@@ -146,7 +152,7 @@
     @apply px-3 py-3 align-top;
   }
   .prose th {
-    @apply font-medium;
+    @apply font-semibold text-black;
   }
   .prose :not(pre) > code {
     @apply rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.9em] text-black;
@@ -190,7 +196,7 @@
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 35%;
+      animation-range: entry 0% entry 25%;
     }
   }
 }
@@ -198,7 +204,7 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    translate: 0 28px;
+    translate: 0 20px;
   }
   to {
     opacity: 1;

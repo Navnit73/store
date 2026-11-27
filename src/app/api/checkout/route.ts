@@ -8,6 +8,15 @@ import { logger } from "@/lib/logger";
 import { countryFromHeaders, hasOwnPrice } from "@/lib/pricing";
 
 const log = logger("checkout");
+const NO_STORE = { "Cache-Control": "private, no-store" };
+
+function redirect(url: string) {
+  return new Response(null, { status: 303, headers: { Location: url, ...NO_STORE } });
+}
+
+function textError(message: string, status: number) {
+  return new Response(message, { status, headers: { "Content-Type": "text/plain; charset=utf-8", ...NO_STORE } });
+}
 
 /**
  * Every Buy button links here as /api/checkout?app=<slug>. Starts a fresh Dodo checkout for that app's product, saves
@@ -17,18 +26,18 @@ const log = logger("checkout");
 export async function GET(request: NextRequest) {
   const slug = request.nextUrl.searchParams.get("app") ?? "";
   const app = getApp(slug);
-  if (!app) return Response.redirect(absoluteUrl("/apps"), 303);
+  if (!app) return redirect(absoluteUrl("/apps"));
   const appUrl = absoluteUrl(`/apps/${app.slug}`);
 
   // Crawlers would otherwise open a Dodo session on every pass.
-  if (userAgent(request).isBot) return Response.redirect(`${appUrl}#pricing`, 303);
-  if (app.status !== "available") return Response.redirect(appUrl, 303);
-  if (app.pricing.type === "free") return Response.redirect(app.downloadUrl ?? appUrl, 303);
+  if (userAgent(request).isBot) return redirect(`${appUrl}#pricing`);
+  if (app.status !== "available") return redirect(appUrl);
+  if (app.pricing.type === "free") return redirect(app.downloadUrl ?? appUrl);
 
   const productId = productIdFor(app);
   if (!productId) {
     await log.error("App has no Dodo product ID", { app: app.slug });
-    return new Response("Checkout is not available right now.", { status: 503 });
+    return textError("Checkout is not available right now.", 503);
   }
 
   // Tell Dodo the same country the page priced for, so the checkout charges the amount the buyer was shown.
@@ -62,9 +71,9 @@ export async function GET(request: NextRequest) {
       await log.error("Saving the order failed", { checkoutSessionId: session.session_id, error });
     }
 
-    return Response.redirect(session.checkout_url, 303);
+    return redirect(session.checkout_url);
   } catch (error) {
     await log.error("Checkout failed", { error, app: app.slug });
-    return new Response("Checkout is not available right now. Please try again in a minute.", { status: 502 });
+    return textError("Checkout is not available right now. Please try again in a minute.", 502);
   }
 }

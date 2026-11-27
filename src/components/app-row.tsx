@@ -16,7 +16,9 @@ export function AppRow({ app }: { app: AppEntry }) {
     <article className="group grid gap-8 rounded-3xl bg-white p-6 ring-1 ring-gray-200 transition-colors hover:ring-gray-300 sm:p-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-x-10 lg:gap-y-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_17rem]">
       <div className="flex flex-col lg:col-start-1 lg:row-start-1">
         <div className="flex items-center gap-4">
-          <AppIcon name={app.name} icon={app.icon} />
+          <Link href={href} className="shrink-0 rounded-[14px]">
+            <AppIcon name={app.name} icon={app.icon} />
+          </Link>
           <div className="min-w-0">
             <h3 className="text-2xl font-bold tracking-tight">
               <Link href={href} className="transition-colors hover:text-lime-700">
@@ -36,7 +38,7 @@ export function AppRow({ app }: { app: AppEntry }) {
       </div>
 
       {app.highlights.length > 0 && (
-        <ul className="flex flex-col gap-3 border-gray-200 lg:col-start-1 lg:row-start-2 xl:col-start-2 xl:row-start-1 xl:border-l xl:pl-10">
+        <ul className="flex flex-col gap-3 border-t border-gray-200 pt-6 lg:col-start-1 lg:row-start-2 xl:col-start-2 xl:row-start-1 xl:border-t-0 xl:border-l xl:pt-0 xl:pl-10">
           {app.highlights.slice(0, 4).map((h) => (
             <li key={h} className="flex gap-3 text-[0.95rem] leading-relaxed text-gray-700">
               <span className="mt-1 flex size-4.5 shrink-0 items-center justify-center rounded-full bg-lime-600 text-white">
@@ -53,7 +55,7 @@ export function AppRow({ app }: { app: AppEntry }) {
           <p className="text-3xl font-bold tracking-tight tabular-nums">
             {soon ? "Soon" : <Price prices={app.pricing.prices} />}
           </p>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-600">
             {soon ? "Join the list on the app page" : free ? "Free download" : `Pay once · ${brand.refundDays}-day refund`}
           </p>
         </div>

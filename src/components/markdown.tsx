@@ -16,7 +16,7 @@ export function TableOfContents({ rendered }: { rendered: Rendered }) {
           <li key={h.id}>
             <a
               href={`#${h.id}`}
-              className={`-ml-px block border-l border-transparent text-gray-500 transition-colors hover:border-lime-600 hover:text-black ${
+              className={`-ml-px block border-l border-transparent py-0.5 text-gray-600 transition-colors hover:border-lime-600 hover:text-black ${
                 h.depth === 3 ? "pl-6" : "pl-3"
               }`}
             >

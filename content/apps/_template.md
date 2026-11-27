@@ -6,6 +6,7 @@ tagline: One sentence that says what it does.
 description: Two sentences for search results and cards.
 category: Productivity
 icon: /apps/my-new-app.png        # optional; put the file in /public/apps. Without it a monogram tile is drawn.
+# ogImage: /og/my-new-app.jpg     # optional 1200×630 social preview image; falls back to generated opengraph-image.
 version: "1.0"
 requirements: macOS 14 Sonoma or later
 architectures: [Apple silicon, Intel]

@@ -1,6 +1,6 @@
 import { CreditCard, LockKeyhole, RefreshCw, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 import { AppRow } from "@/components/app-row";
-import { PageHero } from "@/components/page-hero";
+import { PageBody, PageHero } from "@/components/page-hero";
 import { PageShell } from "@/components/page-shell";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { absoluteUrl, brand } from "@/config/brand";
@@ -73,39 +73,38 @@ export default function AppsPage() {
         )}
       </PageHero>
 
-      <div className="px-5 py-12 sm:px-8 lg:px-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-6xl space-y-14 sm:space-y-16">
-          {categories.map((category) => (
-            <section key={category} id={slugify(category)} aria-label={category} className="scroll-mt-28">
-              {categories.length > 1 && (
-                <h2 className="mb-6 flex items-center gap-3 text-sm font-semibold tracking-[0.14em] text-gray-500 uppercase">
-                  {category}
-                  <span aria-hidden className="h-px flex-1 bg-gray-200" />
-                </h2>
-              )}
-              <div className="space-y-4 sm:space-y-5">
-                {apps
-                  .filter((a) => a.category === category)
-                  .map((app) => (
-                    <AppRow key={app.slug} app={app} />
-                  ))}
-              </div>
-            </section>
-          ))}
-
-          {/* Closes the list and turns "only a few apps" into a reason to sign up. */}
-          <section className="rounded-3xl border-2 border-dashed border-gray-200 px-6 py-10 text-center sm:px-10 sm:py-14">
-            <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-gray-100 text-lime-700">
-              <Sparkles className="size-5" strokeWidth={2} />
-            </span>
-            <h2 className="mt-5 text-2xl font-bold tracking-tight text-balance sm:text-3xl">More apps are on the way.</h2>
-            <p className="mx-auto mt-3 mb-7 max-w-md leading-relaxed text-pretty text-gray-500">
-              Get one short email when we ship something new. Nothing else.
-            </p>
-            <SubscribeForm />
+      <PageBody className="space-y-14 sm:space-y-16">
+        {categories.length === 1 && <h2 className="sr-only">All apps</h2>}
+        {categories.map((category) => (
+          <section key={category} id={slugify(category)} aria-label={category} className="scroll-mt-28">
+            {categories.length > 1 && (
+              <h2 className="mb-6 flex items-center gap-3 text-sm font-semibold tracking-[0.14em] text-gray-500 uppercase">
+                {category}
+                <span aria-hidden className="h-px flex-1 bg-gray-200" />
+              </h2>
+            )}
+            <div className="space-y-4 sm:space-y-5">
+              {apps
+                .filter((a) => a.category === category)
+                .map((app) => (
+                  <AppRow key={app.slug} app={app} />
+                ))}
+            </div>
           </section>
-        </div>
-      </div>
+        ))}
+
+        {/* Closes the list and turns "only a few apps" into a reason to sign up. */}
+        <section className="rounded-3xl border-2 border-dashed border-gray-200 px-6 py-10 text-center sm:px-10 sm:py-14">
+          <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-gray-100 text-lime-700">
+            <Sparkles className="size-5" strokeWidth={2} />
+          </span>
+          <h2 className="mt-5 text-2xl font-bold tracking-tight text-balance sm:text-3xl">More apps are on the way.</h2>
+          <p className="mx-auto mt-3 mb-7 max-w-md leading-relaxed text-pretty text-gray-500">
+            Get one short email when we ship something new. Nothing else.
+          </p>
+          <SubscribeForm />
+        </section>
+      </PageBody>
     </PageShell>
   );
 }

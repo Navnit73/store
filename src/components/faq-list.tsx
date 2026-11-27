@@ -8,7 +8,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
       {faqs.map(({ q, a }) => (
         <details
           key={q}
-          className="faq-item group rounded-2xl bg-gray-100 transition-colors open:bg-white open:ring-1 open:ring-gray-200"
+          className="faq-item group rounded-2xl bg-gray-100 ring-1 ring-transparent transition-colors ring-inset open:bg-white open:ring-gray-200"
         >
           <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 font-semibold transition-colors hover:text-lime-700 sm:px-6 sm:text-lg [&::-webkit-details-marker]:hidden">
             {q}

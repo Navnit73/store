@@ -16,14 +16,15 @@ const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").repla
 
 export default function FaqPage() {
   const { groups } = getSiteFaq();
-  const count = groups.reduce((n, g) => n + g.items.length, 0);
-  const graph = [...pageGraph({ path, name: title, description }), faqNode(path, groups.flatMap((g) => g.items))];
+  const items = groups.flatMap((g) => g.items);
+  const count = items.length;
+  const graph = [...pageGraph({ path, name: title, description }), ...(count > 0 ? [faqNode(path, items)] : [])];
 
   return (
     <PageShell graph={graph}>
       <PageHero
         current="FAQ"
-        eyebrow={`${count} answers`}
+        eyebrow={`${count} ${count === 1 ? "answer" : "answers"}`}
         title={
           <>
             Questions, <span className="text-lime-700">answered.</span>
@@ -31,17 +32,19 @@ export default function FaqPage() {
         }
         intro={description}
       >
-        <nav aria-label="FAQ topics" className="flex flex-wrap gap-2">
-          {groups.map((g) => (
-            <a
-              key={g.title}
-              href={`#${slugify(g.title)}`}
-              className="rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-700 ring-1 ring-gray-200 transition-colors hover:bg-lime-600 hover:text-white hover:ring-lime-600"
-            >
-              {g.title}
-            </a>
-          ))}
-        </nav>
+        {groups.length > 1 && (
+          <nav aria-label="FAQ topics" className="flex flex-wrap gap-2">
+            {groups.map((g) => (
+              <a
+                key={g.title}
+                href={`#${slugify(g.title)}`}
+                className="rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-700 ring-1 ring-gray-200 transition-colors hover:bg-lime-600 hover:text-white hover:ring-lime-600"
+              >
+                {g.title}
+              </a>
+            ))}
+          </nav>
+        )}
       </PageHero>
 
       <PageBody className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">

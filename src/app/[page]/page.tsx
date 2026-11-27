@@ -40,7 +40,7 @@ export default async function MarkdownPage({ params }: PageProps<"/[page]">) {
           <>
             {page.description}
             {page.updated && (
-              <span className="mt-3 block text-sm text-gray-500">
+              <span className="mt-3 block text-sm text-gray-600">
                 Last updated <time dateTime={page.updated}>{formatDate(page.updated)}</time>
               </span>
             )}
@@ -52,7 +52,7 @@ export default async function MarkdownPage({ params }: PageProps<"/[page]">) {
           <Markdown rendered={rendered} />
         </article>
         <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
-          {legal && (
+          {legal && rendered.headings.length >= 2 && (
             <div className="rounded-3xl bg-gray-100 p-6">
               <TableOfContents rendered={rendered} />
             </div>

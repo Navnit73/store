@@ -23,7 +23,15 @@ export async function generateMetadata({ params }: PageProps<"/apps/[slug]/docs/
   const app = getApp(slug);
   const doc = getDoc(slug, docSlug);
   if (!app || !doc) return {};
-  return pageMetadata({ title: `${doc.title} · ${app.name} Docs`, description: doc.description, path: `/apps/${slug}/docs/${docSlug}`, type: "article" });
+  return pageMetadata({
+    title: `${doc.title} · ${app.name} Docs`,
+    description: doc.description,
+    path: `/apps/${slug}/docs/${docSlug}`,
+    type: "article",
+    image: app.ogImage ?? undefined,
+    publishedTime: app.released,
+    modifiedTime: doc.updated ?? app.updated,
+  });
 }
 
 export default async function DocPage({ params }: PageProps<"/apps/[slug]/docs/[doc]">) {
@@ -48,7 +56,7 @@ export default async function DocPage({ params }: PageProps<"/apps/[slug]/docs/[
   const updated = doc.updated ?? app.updated;
   const graph = [
     ...pageGraph({ path, name: doc.title, description: doc.description, trail }),
-    { ...articleNode({ path, headline: doc.title, description: doc.description, published: app.released, updated, author: brand.name, image: brand.ogImage }), "@type": "TechArticle" },
+    { ...articleNode({ path, headline: doc.title, description: doc.description, published: app.released, updated, author: brand.name, image: app.ogImage ?? brand.ogImage }), "@type": "TechArticle" },
   ];
 
   return (
@@ -64,8 +72,8 @@ export default async function DocPage({ params }: PageProps<"/apps/[slug]/docs/[
               <Markdown rendered={rendered} />
             </div>
             <p className="mt-10 text-sm text-gray-500">
-              Last updated <time dateTime={updated}>{formatDate(updated)}</time> &middot; Still stuck? Email{" "}
-              <a href={`mailto:${brand.supportEmail}`} className="font-medium text-lime-700 hover:underline">
+              Last updated <time dateTime={updated}>{formatDate(updated)}</time> &middot; Need help? Email{" "}
+              <a href={`mailto:${brand.supportEmail}`} className="font-medium text-lime-700 underline-offset-4 hover:underline">
                 {brand.supportEmail}
               </a>
             </p>
@@ -73,19 +81,19 @@ export default async function DocPage({ params }: PageProps<"/apps/[slug]/docs/[
               {prev ? (
                 <Link href={`/apps/${slug}/docs/${prev.slug}`} className="group rounded-2xl p-4 ring-1 ring-gray-200 transition-colors hover:ring-lime-600">
                   <span className="flex items-center gap-1.5 text-sm text-gray-500">
-                    <ArrowLeft className="size-3.5" /> Previous
+                    <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" /> Previous
                   </span>
-                  <span className="mt-1 block font-semibold group-hover:text-lime-700">{prev.title}</span>
+                  <span className="mt-1 block font-semibold transition-colors group-hover:text-lime-700">{prev.title}</span>
                 </Link>
               ) : (
-                <span />
+                <span className="hidden sm:block" />
               )}
               {next && (
                 <Link href={`/apps/${slug}/docs/${next.slug}`} className="group rounded-2xl p-4 text-right ring-1 ring-gray-200 transition-colors hover:ring-lime-600">
                   <span className="flex items-center justify-end gap-1.5 text-sm text-gray-500">
-                    Next <ArrowRight className="size-3.5" />
+                    Next <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                   </span>
-                  <span className="mt-1 block font-semibold group-hover:text-lime-700">{next.title}</span>
+                  <span className="mt-1 block font-semibold transition-colors group-hover:text-lime-700">{next.title}</span>
                 </Link>
               )}
             </nav>
