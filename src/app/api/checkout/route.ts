@@ -11,8 +11,8 @@ const log = logger("checkout");
 
 /**
  * Every Buy button links here as /api/checkout?app=<slug>. Starts a fresh Dodo checkout for that app's product, saves
- * it as an order and sends the buyer to it. The product ID comes from the server (the env var the app's Markdown
- * names), never from the request.
+ * it as an order and sends the buyer to it. The product ID comes from the app's Markdown on the server, never
+ * from the request.
  */
 export async function GET(request: NextRequest) {
   const slug = request.nextUrl.searchParams.get("app") ?? "";
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
 
   const productId = productIdFor(app);
   if (!productId) {
-    await log.error("App has no Dodo product ID", { app: app.slug, productEnv: app.productEnv });
+    await log.error("App has no Dodo product ID", { app: app.slug });
     return new Response("Checkout is not available right now.", { status: 503 });
   }
 

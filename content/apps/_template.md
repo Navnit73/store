@@ -26,7 +26,8 @@ pricing:
     IN: { currency: INR, amount: 399, text: "₹399" }
 
 checkout:
-  productEnv: DODO_PRODUCT_ID_MY_NEW_APP   # add this variable to .env.local with the pdt_... ID
+  productId: pdt_...       # live-mode product ID from Dodo
+  # testProductId: pdt_... # test-mode product ID, used when DODO_PAYMENTS_ENVIRONMENT is not live_mode
   # downloadUrl: https://...              # free apps only
 
 highlights: [First highlight, Second highlight]

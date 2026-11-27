@@ -36,7 +36,7 @@ pricing:
 
 checkout:
   # Env var that holds the Dodo product ID (pdt_...). Kept out of content so test and live IDs can differ.
-  productEnv: DODO_PRODUCT_ID_MY_MAC_STORAGE
+  productId: pdt_0Nqvy4mDb5SWJiiPvz12m
 
 highlights:
   - Maps your whole disk in one scan

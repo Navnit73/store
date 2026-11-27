@@ -54,8 +54,10 @@ export type AppEntry = {
     note: string | null;
     perks: string[];
   };
-  /** Name of the env var that holds the Dodo product ID. Kept out of content so test and live IDs can differ. */
-  productEnv: string | null;
+  /** Dodo product ID (pdt_...) used in live mode. */
+  productId: string | null;
+  /** Dodo product ID used in test mode. Dodo gives a product a different ID in each mode. */
+  testProductId: string | null;
   /** Direct download for free apps. Paid apps get their download link by email after checkout. */
   downloadUrl: string | null;
   /** The app's own website, if it has one. Used as a secondary link. */
@@ -160,7 +162,8 @@ function parseApp(slug: string, file: string): AppEntry {
     draft: data.draft === true,
     status: data.status === "coming-soon" ? "coming-soon" : "available",
     pricing: { type, prices, note: optStr(pricing.note), perks: list<string>(pricing.perks) },
-    productEnv: optStr(checkout.productEnv),
+    productId: optStr(checkout.productId),
+    testProductId: optStr(checkout.testProductId),
     downloadUrl: optStr(checkout.downloadUrl),
     website: optStr(data.website),
     highlights: list<string>(data.highlights),
@@ -193,9 +196,9 @@ export function getCategories() {
   return [...new Set(getApps().map((a) => a.category))];
 }
 
-/** The Dodo product ID for an app, read from the env var its front matter names. Server only. */
+/** The Dodo product ID for an app in the current Dodo mode (DODO_PAYMENTS_ENVIRONMENT). */
 export function productIdFor(app: AppEntry) {
-  return app.productEnv ? process.env[app.productEnv] || null : null;
+  return (process.env.DODO_PAYMENTS_ENVIRONMENT === "live_mode" ? app.productId : app.testProductId) ?? null;
 }
 
 /** The app that sells a given Dodo product, for matching webhooks back to apps. */

@@ -30,7 +30,7 @@ Files starting with `_` are ignored. Files with `draft: true` appear only in `np
 
 1. Create the product in Dodo Payments with license keys turned on, and set any fixed local prices.
 2. Copy `content/apps/_template.md` to `content/apps/<slug>.md`. Copy the Dodo prices into `pricing.prices`.
-3. Set `checkout.productEnv` to the name of a new env variable, e.g. `DODO_PRODUCT_ID_<SLUG>=pdt_...`, and add that variable to `.env.local` and to your host.
+3. Set `checkout.productId` to the live-mode product ID (`pdt_...`). Add `checkout.testProductId` if you also test with Dodo's test mode.
 4. Deploy. The sitemap, app grid, footer, JSON-LD and OG image update on their own.
 
 ## Payments
