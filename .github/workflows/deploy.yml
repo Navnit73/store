@@ -43,7 +43,10 @@ jobs:
         run: npm run lint
 
       - name: Typecheck
-        run: npx tsc --noEmit
+        # next-env.d.ts and .next/types (PageProps, LayoutProps) are generated, not committed
+        run: |
+          npx next typegen
+          npx tsc --noEmit
 
       - name: Build
         run: npm run build
