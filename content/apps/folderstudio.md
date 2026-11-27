@@ -11,7 +11,7 @@ released: 2026-11-27
 updated: 2026-11-27
 featured: false
 order: 2
-# Needs DODO_PRODUCT_ID_FOLDERSTUDIO set in the environment for checkout to work.
+# Needs DODO_PRODUCT_ID_FOLDER_STUDIO set in the environment for checkout to work.
 status: available
 
 pricing:
@@ -26,7 +26,7 @@ pricing:
     US: { currency: USD, amount: 9.99, text: "$9.99" }
 
 checkout:
-  productEnv: DODO_PRODUCT_ID_FOLDERSTUDIO
+  productEnv: DODO_PRODUCT_ID_FOLDER_STUDIO
 
 highlights:
   - 322 ready-made folder icons in six styles
