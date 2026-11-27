@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Self-contained server bundle (.next/standalone) that CI ships to the VPS.
+  output: "standalone",
+  // content/ is read with fs at runtime; make sure it lands in the bundle.
+  outputFileTracingIncludes: { "/**": ["./content/**/*"] },
   headers() {
     return [
       {

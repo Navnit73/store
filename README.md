@@ -46,3 +46,17 @@ All names, the domain, the support email, the refund window and the navigation a
 ## MongoDB collections
 
 `orders`, `webhook_events`, `logs` (expire after 90 days) and `subscribers` (the email sign-up form).
+
+## Deploy (VPS + GitHub Actions)
+
+Push to `main` → `.github/workflows/deploy.yml`:
+
+1. **build** (also runs on PRs): `npm ci`, audit, lint, typecheck, `next build` (standalone), then boots the bundle and checks `/` returns 200. Any failure stops here, so nothing reaches the VPS.
+2. **deploy**: uploads the bundle to `/home/deploy/apps/macnestt.com/incoming/` and runs `deploy/activate.sh`, which boots it on port 3011 as a canary, swaps the `current` symlink only if the canary is healthy, restarts pm2 (`macnestt`, port 3010), checks it again and rolls back to the previous release if that fails. The last 5 releases are kept.
+
+Server layout: `releases/<id>/`, `current -> releases/<id>`, `shared/.env.production` (runtime secrets, never in Git). nginx config: `deploy/nginx/macnestt.com.conf` (Let's Encrypt cert, Cloudflare real IP).
+
+Repo secrets: `VPS_HOST`, `VPS_USER` (`deploy`), `VPS_SSH_KEY`, `VPS_KNOWN_HOSTS`.
+
+Manual rollback: `ssh deploy@<host>`, then `ln -sfn ~/apps/macnestt.com/releases/<id> ~/apps/macnestt.com/current && pm2 restart macnestt`.
+Change env vars: edit `shared/.env.production`, then `pm2 restart macnestt`.

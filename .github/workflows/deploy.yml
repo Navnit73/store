@@ -1,0 +1,138 @@
+name: CI / Deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits instead of racing.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: "22"
+  NEXT_PUBLIC_SITE_URL: https://macnestt.com
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  build:
+    name: Lint, typecheck, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Audit (production deps, high+)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build
+
+      - name: Assemble standalone bundle
+        run: |
+          set -euo pipefail
+          OUT=.next/standalone
+          test -f "$OUT/server.js"
+          cp -r public "$OUT/public"
+          mkdir -p "$OUT/.next"
+          cp -r .next/static "$OUT/.next/static"
+          rm -rf "$OUT/content" && cp -r content "$OUT/content"
+          rm -f "$OUT"/.env*
+          tar -czf release.tar.gz -C "$OUT" .
+          ls -lh release.tar.gz
+
+      - name: Smoke test bundle
+        run: |
+          set -euo pipefail
+          mkdir smoke && tar -xzf release.tar.gz -C smoke
+          cd smoke
+          PORT=4000 HOSTNAME=127.0.0.1 NODE_ENV=production node server.js > ../smoke.log 2>&1 &
+          for i in $(seq 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4000/ || true)
+            [ "$code" = "200" ] && echo "smoke OK" && exit 0
+            sleep 1
+          done
+          cat ../smoke.log; echo "smoke test failed (status $code)"; exit 1
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: release
+          path: release.tar.gz
+          retention-days: 7
+
+  deploy:
+    name: Deploy to VPS
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://macnestt.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: deploy
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+
+      - name: Upload release
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          ID="$(date -u +%Y%m%d%H%M%S)-${GITHUB_SHA::7}"
+          echo "RELEASE_ID=$ID" >> "$GITHUB_ENV"
+          APP=/home/deploy/apps/macnestt.com
+          scp -q deploy/activate.sh deploy/ecosystem.config.cjs "$USER@$HOST:$APP/"
+          scp -q release.tar.gz "$USER@$HOST:$APP/incoming/$ID.tar.gz"
+
+      - name: Activate (canary → switch → health check → auto-rollback)
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+        run: ssh "$USER@$HOST" "bash /home/deploy/apps/macnestt.com/activate.sh '$RELEASE_ID'"
+
+      - name: Public health check
+        run: |
+          for i in $(seq 10); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' https://macnestt.com/ || true)
+            [ "$code" = "200" ] && echo "https://macnestt.com → 200" && exit 0
+            sleep 3
+          done
+          echo "::warning::Public URL returned $code (origin is healthy; check Cloudflare/nginx)"
