@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, BookOpen, Check, Cpu, HardDrive, Monitor, Tag } from "lucide-react";
@@ -15,6 +14,7 @@ import { PageShell } from "@/components/page-shell";
 import { PostCard } from "@/components/post-card";
 import { Price } from "@/components/price";
 import { PricingCard } from "@/components/pricing-card";
+import { ScreenshotCarousel } from "@/components/screenshot-carousel";
 import { Section } from "@/components/section";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { brand } from "@/config/brand";
@@ -23,6 +23,14 @@ import { renderMarkdown } from "@/lib/markdown";
 import { faqNode, pageGraph, pageMetadata, softwareNode } from "@/lib/seo";
 
 export const dynamicParams = false;
+
+/** Spec strip columns by item count, so there's never an empty cell. Odd counts stay one row on tablets up. */
+const SPEC_COLS: Record<number, string> = {
+  1: "grid-cols-1",
+  2: "md:grid-cols-2",
+  3: "grid-cols-1 sm:grid-cols-3",
+  4: "md:grid-cols-4",
+};
 
 export function generateStaticParams() {
   return getApps().map((a) => ({ slug: a.slug }));
@@ -126,7 +134,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
           </div>
 
           {specs.length > 0 && (
-            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-gray-200 ring-1 ring-gray-200 md:grid-cols-4">
+            <dl className={`mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-gray-200 ring-1 ring-gray-200 ${SPEC_COLS[specs.length]}`}>
               {specs.map(({ icon: Icon, label, value }) => (
                 <div key={label} className="flex flex-col gap-1 bg-white px-4 py-4 sm:px-5">
                   <dt className="flex items-center gap-1.5 text-xs text-gray-500">
@@ -143,21 +151,8 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
 
       {app.screenshots.length > 0 && (
         <section aria-label="Screenshots" className="px-5 pt-12 sm:px-8 lg:px-10 sm:pt-16">
-          <div className="mx-auto flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:thin]">
-            {app.screenshots.map((s, i) => (
-              <figure key={s.src} className="w-[85%] shrink-0 snap-center sm:w-[70%] lg:w-[60%]">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  width={s.width ?? 1385}
-                  height={s.height ?? 940}
-                  priority={i === 0}
-                  sizes="(min-width: 1024px) 700px, 85vw"
-                  className="h-auto w-full rounded-xl border border-gray-200"
-                />
-                <figcaption className="mt-2 text-center text-sm text-gray-500">{s.alt}</figcaption>
-              </figure>
-            ))}
+          <div className="mx-auto max-w-6xl">
+            <ScreenshotCarousel screenshots={app.screenshots} />
           </div>
         </section>
       )}

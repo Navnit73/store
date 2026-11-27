@@ -23,4 +23,8 @@ If macOS says it can't verify FolderStudio, click **Done**, then open **System S
 
 ## Activate your licence
 
-Choose **FolderStudio → Licence…**, paste the key from your purchase email and click **Activate**.
+Paste the licence key from your purchase email when FolderStudio asks for it.
+
+## Works offline
+
+After activation FolderStudio works without an internet connection. The sidebar shows **Offline Ready** when it's set.

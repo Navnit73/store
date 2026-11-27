@@ -186,8 +186,9 @@ export function getApp(slug: string) {
   return getApps().find((a) => a.slug === slug) ?? null;
 }
 
+/** Categories in the order their first app appears, so featured apps' categories come first. */
 export function getCategories() {
-  return [...new Set(getApps().map((a) => a.category))].sort();
+  return [...new Set(getApps().map((a) => a.category))];
 }
 
 /** The Dodo product ID for an app, read from the env var its front matter names. Server only. */

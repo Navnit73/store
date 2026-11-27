@@ -28,7 +28,9 @@ You have to repeat this for every folder and every colour.
 
 ## Method 3: Use FolderStudio
 
-[FolderStudio](/apps/folderstudio) does it in one step: drag folders in, pick a colour, add a symbol, emoji or image, and click Apply. Style many folders at once and restore any of them with one click.
+[FolderStudio](/apps/folderstudio) does it in one step. Pick one of 322 ready-made icons, drop an emoji onto a coloured folder, build your own from SVG emblems, or turn a photo into an icon, then click **Apply to Folder…**. The Bulk Editor styles many folders at once.
+
+![FolderStudio Icon Library with 322 folder icons](https://res.cloudinary.com/dipzpwbbk/image/upload/c_limit,w_1400/f_auto,q_auto/v1795791895/change-folder-in-mac-demo_fr5uci.png)
 
 ## How to go back to the default icon
 

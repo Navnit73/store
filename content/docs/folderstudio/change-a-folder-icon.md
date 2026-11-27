@@ -1,25 +1,41 @@
 ---
 title: Change a folder icon
-description: Recolour a folder, add a symbol or emoji, or use your own image.
+description: Pick an icon from the library, add an emoji, build your own, or use a photo, then apply it to a folder.
 section: Using FolderStudio
 order: 2
 updated: 2026-11-27
 ---
 
-## Add folders
+Every design ends the same way: click **Apply to Folder…** and choose the folder. Finder shows the new icon straight away.
 
-Drag folders from Finder into the FolderStudio window, or click **Add Folders** and choose them. Select several to style them together.
+## From the Icon Library
 
-## Pick a colour
+1. Open **Icon Library** in the sidebar.
+2. Filter by style (Classic, Aesthetic, 3D Folders, Minimal, Developer, Professional) or search, e.g. *pastel* or *finance*.
+3. Select an icon. Use **Finder Preview → Light / Dark** to see it in both modes.
+4. Click **Apply to Folder…**, or **Customize in Creator** to change it first.
 
-Choose a preset colour or open the colour picker for any shade. The preview updates as you go.
+## With an emoji
 
-## Add a symbol, emoji or image
+1. Open **Emoji Studio** and pick an emoji. Switch between **Apple Native** and **Twemoji SVG** at the top.
+2. On the right, choose the **Folder Style** and **Folder Color**, then set **Emoji Size** and **Backdrop Shape**.
+3. Optionally turn on **Add Border** or **Drop Shadow**, and type a label in **Optional Text Overlay**.
+4. Click **Apply to Folder…** or **Save** to keep it in My Designs.
 
-- **Symbol:** search the symbol library and pick one.
-- **Emoji:** press **⌃⌘Space** in the emoji field.
-- **Image:** drop a PNG, JPEG or ICNS file onto the preview. Square images work best.
+## In the Custom Creator
 
-## Apply
+1. Open **Custom Creator**. Each design is a stack of layers (Background, Folder Base, emblems).
+2. Click **Add Layer** to add an SVG emblem from **Lucide**, **Tabler** or **Phosphor**.
+3. Set **Icon Tint**, then adjust **Offset**, **Scale**, **Rotation**, **Opacity** and **Blur**, and add effects like **Drop Shadow** or **Outer Glow**.
+4. Check **Finder Scale** to see it at 52, 36 and 22 pt, then click **Apply to Folder…**. Use **Export PNG** to save the icon as an image.
 
-Click **Apply**. Finder shows the new icon immediately. If an old icon still shows, see [Troubleshooting](/apps/folderstudio/docs/troubleshooting).
+## From your own image
+
+1. Open **My Images** and click **Import Image…**. PNG, JPG, HEIC, WEBP, SVG and TIFF all work.
+2. Choose **Folder Coverage**: Full Folder, Front Fit, Rounded, Circle, Square or Free.
+3. Use **Crop, Zoom & Rotate** and **Color Adjustments**, or turn on **Auto-Remove Background**.
+4. Click **Apply to Folder…**. Your original image is never changed.
+
+## Many folders at once
+
+Open **Bulk Editor** to apply one design to several folders in one go.

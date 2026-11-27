@@ -56,7 +56,7 @@ features:
     icon: layout-grid
     body: Your biggest files and folders, listed first. Old exports, VMs and backups rise straight to the top.
   - title: Cleanup
-    icon: trash-2
+    icon: trash
     body: Caches, build files and old installers, grouped and added up, so you see what each cleanup frees.
   - title: Duplicates
     icon: copy
