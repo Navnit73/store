@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/apps/[slug]/docs"
   if (!app) return {};
   return pageMetadata({
     title: `${app.name} Documentation`,
-    description: `Guides for installing, activating and using ${app.name} on your Mac.`,
+    description: `How to install, activate and use ${app.name} on your Mac, with step-by-step guides and fixes for common problems.`,
     path: `/apps/${app.slug}/docs`,
   });
 }

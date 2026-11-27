@@ -16,4 +16,4 @@ Macnestt makes native Mac apps that each do one job well. We'd rather ship one a
 
 ## Our apps
 
-Start with [MyMacStorage](/apps/mymacstorage), or [browse every app](/apps).
+Start with [MyMacStorage](/apps/mymacstorage) or [FolderStudio](/apps/folderstudio), or [browse every app](/apps). The story of why we started is in [Introducing Macnestt](/blog/introducing-macnestt).

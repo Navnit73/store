@@ -8,7 +8,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 // Only code blocks in docs use it, so don't hold up first paint for it.
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
 
-const title = `${brand.name}: Native Mac Apps That Do One Job Well`;
+const title = `${brand.name}: One-Time Purchase Mac Apps, No Subscription`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
@@ -35,7 +35,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    // data-scroll-behavior lets Next turn off the CSS smooth scroll while changing pages, so a new page opens at the
+    // top and Back returns to where you were. In-page anchor links (#faq etc.) still scroll smoothly.
+    <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"

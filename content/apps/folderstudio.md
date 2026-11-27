@@ -1,7 +1,7 @@
 ---
 name: FolderStudio
-tagline: Change folder icons on your Mac in seconds.
-description: FolderStudio is a macOS icon suite. Pick from 322 folder icons, add emoji or SVG emblems, or turn your own photos into folder icons, then apply them to any folder in Finder.
+tagline: The folder icon app for Mac. Design, apply and back up in seconds.
+description: FolderStudio is a macOS folder icon app and icon maker. Pick from 322 built-in folder icons, add emoji or SVG emblems, or turn your own photos into folder icons, then apply them to any folder in Finder. Pay once.
 category: Customization
 icon: /apps/folderstudio.png
 version: "1.0"
@@ -11,8 +11,8 @@ released: 2026-11-27
 updated: 2026-11-27
 featured: false
 order: 2
-# Switch to `available` once the Dodo product exists and DODO_PRODUCT_ID_FOLDERSTUDIO is set.
-status: coming-soon
+# Needs DODO_PRODUCT_ID_FOLDERSTUDIO set in the environment for checkout to work.
+status: available
 
 pricing:
   type: one-time
@@ -74,6 +74,16 @@ screenshots:
     height: 941
 
 faqs:
+  - q: What is FolderStudio?
+    a: FolderStudio is a Mac folder icon app. It combines a library of 322 folder icons, an emoji tool, a layered icon creator and a photo tool, then applies the result to any folder in Finder.
+  - q: Is FolderStudio a one-time purchase or a subscription?
+    a: It is a one-time payment. There is no subscription and no account, and every future update is included.
+  - q: How is FolderStudio different from the built-in Customize Folder option in macOS?
+    a: Finder's built-in option on macOS Tahoe 26 covers colours, symbols and emoji. FolderStudio adds a 322-icon library, a layered Custom Creator with SVG emblems, your own photos as icons, a Bulk Editor, My Designs and Backup & Restore.
+  - q: Does FolderStudio work on macOS Tahoe?
+    a: FolderStudio supports macOS 14 Sonoma or later, which includes macOS Tahoe 26, on Apple silicon and Intel.
+  - q: Can I change many folders at once?
+    a: Yes. The Bulk Editor styles many folders in one go, and My Designs keeps every design so you can reuse it.
   - q: Does FolderStudio change or move my files?
     a: No. It only changes the folder's icon. Everything inside the folder stays exactly where it is.
   - q: Which image formats can I use?
@@ -84,36 +94,69 @@ faqs:
     a: No. FolderStudio works fully offline. Only licence activation goes online.
   - q: Can I move my designs to a new Mac?
     a: Yes. Use Backup & Restore to save your designs and restore them on the new Mac.
-  - q: Which Macs are supported?
-    a: Every Mac running macOS 14 Sonoma or later, on Apple silicon and Intel.
 
 seo:
-  title: "FolderStudio: Change Folder Icons and Colours on Mac"
-  description: Change folder icons on your Mac in seconds. Recolour folders, add symbols, emoji or your own images, and restore the default icon any time. Pay once.
-  keywords: [change folder icon mac, folder color mac, custom folder icons mac, mac folder colors, change folder colour macos]
+  title: "FolderStudio: Folder Icon App for Mac, Pay Once"
+  description: Mac folder icon app with 322 built-in icons, emoji, SVG emblems, photo icons, bulk editing and backups. Works offline. One-time payment, no subscription.
+  keywords:
+    [
+      FolderStudio,
+      folder icon app mac,
+      mac folder icon maker,
+      folder customizer mac,
+      folder icon editor mac,
+      custom folder icon app,
+      bulk change folder icons mac,
+      folder icon library mac,
+      folder icon app one-time purchase,
+    ]
 ---
 
-## Make Finder easier to scan
+## A folder icon app that makes Finder easier to scan
 
-Every folder on a Mac looks the same blue. **FolderStudio** gives each one a colour, an emoji, an emblem or a photo, so you find Projects, Clients or Photos at a glance instead of reading every name.
+Every folder on a Mac looks the same blue. **FolderStudio** is a Mac folder icon app that gives each one a colour, an emoji, an emblem or a photo, so you find Projects, Clients or Photos at a glance instead of reading every name.
 
-## Four ways to design an icon
+You pay once. There is no subscription and no account.
 
-- **Icon Library:** start from 322 ready-made icons in Classic, Aesthetic, 3D, Minimal, Developer and Professional styles.
-- **Emoji Studio:** drop any of 250 emoji onto a folder in the colour and style you like, with an optional text label such as *PROJECTS* or *2026*.
-- **Custom Creator:** stack layers, add open-source SVG emblems, and fine-tune position, scale, rotation and effects. Check how it looks at Finder sizes before you apply it.
+## Folder icon maker for Mac: four ways to design an icon
+
+- **Icon Library:** start from 322 ready-made icons in Classic, Aesthetic, 3D, Minimal, Developer and Professional styles. Preview in light or dark Finder before you apply.
+- **Emoji Studio:** drop any of 250 emoji onto a folder in the colour and style you like, with an optional text label such as _PROJECTS_ or _2026_.
+- **Custom Creator:** a layered folder icon editor. Stack layers, add open-source SVG emblems, and fine-tune position, scale, rotation and effects. Check how it looks at Finder sizes before you apply it.
 - **My Images:** turn a photo into a folder icon, crop it, adjust brightness and contrast, and remove the background automatically.
 
-## How it works
+## Apply your design to any folder
 
 1. Pick or design an icon.
 2. Click **Apply to Folder…** and choose the folder.
 3. The new icon appears in Finder straight away.
 
+## Bulk folder icon changes, saved designs and backups
+
+Most folder tools stop at one folder at a time. FolderStudio is built for whole project trees:
+
+- **Bulk Editor:** style many folders at once instead of one by one.
+- **My Designs:** keep every design and reuse it on new folders later.
+- **Backup & Restore:** back up your designs and folder assignments, then restore them on the same Mac or a new one.
+
+## FolderStudio vs the built-in Finder option
+
+On macOS Tahoe 26 or later, Finder's own Customize Folder menu already lets you pick a colour, symbol or emoji, and it is free. If that is all you need, use it. FolderStudio is for when you want more: a 322-icon library, layered designs with SVG emblems, your own photos, bulk editing, and backups.
+
+New to customising folders? Our [step-by-step guide to changing folder icons on a Mac](/blog/how-to-change-folder-icons-on-mac) covers the free methods first. Comparing apps? See the [best Mac folder icon apps](/blog/best-mac-folder-icon-apps), including honest trade-offs.
+
 ## Safe by design
 
 - **Only the icon changes.** Files inside the folder are never touched.
 - **Non-destructive.** Your original images are kept as they are.
-- **Private and offline.** Everything happens on your Mac.
+- **Private and offline.** Everything happens on your Mac. Only licence activation goes online.
 
-Prefer to do it by hand first? Read [how to change folder icons on a Mac](/blog/how-to-change-folder-icons-on-mac).
+## Works on your Mac
+
+FolderStudio needs macOS 14 Sonoma or later and runs natively on Apple silicon and Intel Macs.
+
+## Guides and inspiration
+
+- Colour-coding your folders? See [how to change folder colour on Mac](/blog/how-to-change-folder-color-on-mac).
+- Looking for ideas? Browse the [322 built-in Mac folder icons](/blog/mac-folder-icons).
+- Want your own picture on a folder? Learn [how to use a photo as a folder icon](/blog/use-photo-as-folder-icon-mac).

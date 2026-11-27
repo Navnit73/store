@@ -1,6 +1,6 @@
 ---
 title: Install FolderStudio
-description: Download, install and open FolderStudio for the first time.
+description: How to download, install and open FolderStudio on your Mac for the first time, and activate your licence key.
 section: Getting started
 order: 1
 updated: 2026-11-27

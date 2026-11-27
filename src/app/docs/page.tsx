@@ -12,7 +12,7 @@ const path = "/docs";
 const title = "Documentation";
 const description = `Install, set up and get the most from every ${brand.name} app. Step-by-step guides, licence help and troubleshooting.`;
 
-export const metadata = pageMetadata({ title, description, path });
+export const metadata = pageMetadata({ title: "Mac App Documentation and Help Guides", description, path });
 
 export default function DocsIndex() {
   const apps = getApps()

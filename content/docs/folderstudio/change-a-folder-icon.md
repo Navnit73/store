@@ -39,3 +39,8 @@ Every design ends the same way: click **Apply to Folder…** and choose the fold
 ## Many folders at once
 
 Open **Bulk Editor** to apply one design to several folders in one go.
+
+## Related guides
+
+- [How to change folder color on Mac](/blog/how-to-change-folder-color-on-mac)
+- [How to use a photo as a folder icon on Mac](/blog/use-photo-as-folder-icon-mac)

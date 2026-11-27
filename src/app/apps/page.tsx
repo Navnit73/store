@@ -11,7 +11,7 @@ const path = "/apps";
 const title = "Mac Apps";
 const description = `Every ${brand.name} app for macOS: focused, native utilities you pay for once and keep forever.`;
 
-export const metadata = pageMetadata({ title: `All ${title}`, description, path });
+export const metadata = pageMetadata({ title: "Mac Apps: Storage Cleaner and Folder Icon Tools", description, path });
 
 const included: { icon: LucideIcon; text: string }[] = [
   { icon: CreditCard, text: "Pay once, no subscription" },

@@ -7,7 +7,7 @@ import { pageGraph, pageMetadata } from "@/lib/seo";
 
 const path = "/blog";
 const title = "Blog";
-const description = `Mac tips, how-to guides and release notes from the ${brand.name} team.`;
+const description = `How-to guides for Mac storage and Finder: free up space, change folder icons and colours, and get more from every ${brand.name} app.`;
 
 export const metadata = pageMetadata({ title: `${brand.name} Blog: Mac Tips and Release Notes`, description, path });
 
@@ -20,12 +20,13 @@ export default function BlogIndex() {
         eyebrow={`${posts.length} ${posts.length === 1 ? "article" : "articles"}`}
         title={
           <>
-            Tips for a <span className="text-lime-700">calmer Mac.</span>
+            Mac guides for <span className="text-lime-700">storage and Finder.</span>
           </>
         }
         intro={description}
       />
       <PageBody>
+        <h2 className="sr-only">All articles</h2>
         {posts.length ? (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (

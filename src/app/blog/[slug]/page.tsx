@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const post = getPost((await params).slug);
   if (!post) return {};
   return pageMetadata({
-    title: post.title,
-    description: post.description,
+    title: post.seo.title ?? post.title,
+    description: post.seo.description ?? post.description,
     path: `/blog/${post.slug}`,
     type: "article",
     image: post.cover ?? null,
-    keywords: post.tags,
+    keywords: post.seo.keywords.length ? post.seo.keywords : post.tags,
     publishedTime: post.date,
     modifiedTime: post.updated,
   });

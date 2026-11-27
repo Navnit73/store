@@ -1,6 +1,6 @@
 ---
 title: Run your first scan
-description: Grant disk access, scan your Mac and read the Overview screen.
+description: Grant Full Disk Access, run your first MyMacStorage scan and read the Overview screen to see what fills your Mac.
 section: Using MyMacStorage
 order: 3
 updated: 2026-11-24

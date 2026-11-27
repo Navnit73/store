@@ -26,7 +26,6 @@ pricing:
   # Must mirror the fixed per-country prices on the product in Dodo Payments. US is the default for everyone else.
   prices:
     US: { currency: USD, amount: 14.99, text: "$14.99" }
-    IN: { currency: INR, amount: 599, text: "₹599" }
     GB: { currency: GBP, amount: 14.99, text: "£14.99" }
     AU: { currency: AUD, amount: 14.99, text: "$14.99" }
     DE: { currency: EUR, amount: 14.99, text: "€14.99" }

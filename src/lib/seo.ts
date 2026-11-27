@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { absoluteUrl, brand } from "@/config/brand";
 import type { AppEntry, Faq } from "./content";
-import { DEFAULT_COUNTRY } from "./pricing";
+import { DEFAULT_COUNTRY, type LocalPrice } from "./pricing";
+
+/** Google shows roughly 60 characters of a title; past that the brand suffix only gets cut off. */
+const MAX_TITLE = 60;
 
 /** Metadata for any page: title, description, canonical and social tags in one place. */
 export function pageMetadata({
@@ -25,7 +28,9 @@ export function pageMetadata({
   publishedTime?: string;
   modifiedTime?: string;
 }): Metadata {
-  const fullTitle = title.includes(brand.titleSuffix) ? title : `${title} | ${brand.titleSuffix}`;
+  const suffixed = `${title} | ${brand.titleSuffix}`;
+  // Keep the brand suffix only when it fits, so long keyword titles aren't truncated in results.
+  const fullTitle = title.includes(brand.titleSuffix) || suffixed.length > MAX_TITLE ? title : suffixed;
   // Pages with an opengraph-image route of their own leave `image` unset so the generated one is used.
   const images = image === undefined ? [{ url: brand.ogImage, width: 1200, height: 630, alt: brand.name }] : image ? [image] : undefined;
   return {
@@ -61,6 +66,18 @@ export const websiteNode = {
   publisher: { "@id": `${brand.url}/#organization` },
 };
 
+/** The refund promise from /refund-policy, as structured data. Digital downloads, so nothing is posted back. */
+const refundPolicyNode = {
+  "@type": "MerchantReturnPolicy",
+  "@id": `${brand.url}/#refund-policy`,
+  url: absoluteUrl("/refund-policy"),
+  applicableCountry: brand.markets,
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: brand.refundDays,
+  refundType: "https://schema.org/FullRefund",
+  returnFees: "https://schema.org/FreeReturn",
+};
+
 export const organizationNode = {
   "@type": "Organization",
   "@id": `${brand.url}/#organization`,
@@ -69,8 +86,17 @@ export const organizationNode = {
   logo: { "@type": "ImageObject", url: `${brand.url}/apple-icon`, width: 180, height: 180 },
   email: brand.supportEmail,
   ...(brand.sameAs.length && { sameAs: brand.sameAs }),
-  contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: brand.supportEmail },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer support",
+    email: brand.supportEmail,
+    availableLanguage: "en",
+    areaServed: brand.markets,
+  },
+  // Organization-level policy, so Google can apply it to every app's offer.
+  hasMerchantReturnPolicy: refundPolicyNode,
 };
+
 
 /** WebPage plus a BreadcrumbList, linked to the site-wide nodes. `trail` excludes Home and the page itself. */
 export function pageGraph({
@@ -119,10 +145,46 @@ export function faqNode(path: string, faqs: Faq[]) {
   };
 }
 
-/** SoftwareApplication for an app page, with its default-currency Offer. */
+/**
+ * One Offer per price the app actually charges, each limited to the target markets that pay it. Markets without a
+ * price of their own (e.g. Canada, most of the EU) pay the default USD price, so they join the default offer.
+ */
+function offersFor(app: AppEntry, url: string) {
+  const common = {
+    availability: "https://schema.org/InStock",
+    url,
+    seller: { "@id": `${brand.url}/#organization` },
+    hasMerchantReturnPolicy: { "@id": `${brand.url}/#refund-policy` },
+  };
+  if (app.pricing.type === "free") return [{ "@type": "Offer", price: "0", priceCurrency: "USD", ...common }];
+
+  const groups = new Map<string, { price: LocalPrice; countries: string[] }>();
+  const add = (country: string, price: LocalPrice) => {
+    const key = `${price.currency}:${price.amount}`;
+    const g = groups.get(key) ?? { price, countries: [] };
+    g.countries.push(country);
+    groups.set(key, g);
+  };
+  const prices = app.pricing.prices;
+  for (const [country, price] of Object.entries(prices)) add(country, price);
+  for (const country of brand.markets) if (!(country in prices)) add(country, prices[DEFAULT_COUNTRY]);
+
+  // Default (US) offer first: it's the one search engines show when they pick a single price.
+  const defaultKey = `${prices[DEFAULT_COUNTRY].currency}:${prices[DEFAULT_COUNTRY].amount}`;
+  return [...groups.entries()]
+    .sort(([a], [b]) => Number(b === defaultKey) - Number(a === defaultKey))
+    .map(([, { price, countries }]) => ({
+      "@type": "Offer",
+      price: price.amount.toFixed(2),
+      priceCurrency: price.currency,
+      eligibleRegion: countries.map((c) => ({ "@type": "Country", name: c })),
+      ...common,
+    }));
+}
+
+/** SoftwareApplication for an app page, with an Offer per currency it's sold in. */
 export function softwareNode(app: AppEntry) {
   const url = absoluteUrl(`/apps/${app.slug}`);
-  const price = app.pricing.prices[DEFAULT_COUNTRY];
   return {
     "@type": "SoftwareApplication",
     "@id": `${url}#software`,
@@ -131,24 +193,21 @@ export function softwareNode(app: AppEntry) {
     description: app.description,
     applicationCategory: "UtilitiesApplication",
     applicationSubCategory: app.category,
-    operatingSystem: app.requirements ?? "macOS",
+    operatingSystem: "macOS",
+    ...(app.requirements && { softwareRequirements: app.requirements }),
+    ...(app.architectures.length && { processorRequirements: app.architectures.join(" or ") }),
+    ...(app.highlights.length && { featureList: app.highlights }),
+    inLanguage: "en",
     ...(app.version && { softwareVersion: app.version }),
     ...(app.size && { fileSize: app.size }),
     datePublished: isoDateTime(app.released),
     dateModified: isoDateTime(app.updated),
     image: absoluteUrl(`/apps/${app.slug}/opengraph-image`),
     ...(app.screenshots.length && { screenshot: app.screenshots.map((s) => (s.src.startsWith("http") ? s.src : absoluteUrl(s.src))) }),
+    author: { "@id": `${brand.url}/#organization` },
     publisher: { "@id": `${brand.url}/#organization` },
     mainEntityOfPage: { "@id": `${url}#webpage` },
-    ...(app.status === "available" && {
-      offers: {
-        "@type": "Offer",
-        price: app.pricing.type === "free" ? "0" : String(price.amount),
-        priceCurrency: app.pricing.type === "free" ? "USD" : price.currency,
-        availability: "https://schema.org/InStock",
-        url,
-      },
-    }),
+    ...(app.status === "available" && { offers: offersFor(app, url) }),
   };
 }
 

@@ -80,6 +80,8 @@ export type PostEntry = {
   app: string | null;
   cover: string | null;
   draft: boolean;
+  /** Optional search overrides; the visible title and description are used when unset. */
+  seo: { title: string | null; description: string | null; keywords: string[] };
   body: string;
 };
 
@@ -213,6 +215,7 @@ export function getPosts(): PostEntry[] {
       if (!data.title) invalid(file, "`title` is required");
       const published = date(data.date);
       if (!published) invalid(file, "`date` is required");
+      const seo = (data.seo ?? {}) as Record<string, unknown>;
       return {
         slug,
         title: str(data.title),
@@ -224,6 +227,7 @@ export function getPosts(): PostEntry[] {
         app: optStr(data.app),
         cover: optStr(data.cover),
         draft: data.draft === true,
+        seo: { title: optStr(seo.title), description: optStr(seo.description), keywords: list<string>(seo.keywords) },
         body,
       } satisfies PostEntry;
     })

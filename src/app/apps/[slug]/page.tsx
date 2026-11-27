@@ -55,7 +55,7 @@ export default async function AppPage({ params }: PageProps<"/apps/[slug]">) {
   const path = `/apps/${app.slug}`;
   const overview = await renderMarkdown(app.body);
   const docs = getDocs(app.slug);
-  const posts = getPosts().filter((p) => p.app === app.slug).slice(0, 3);
+  const posts = getPosts().filter((p) => p.app === app.slug).slice(0, 6);
   const others = getApps().filter((a) => a.slug !== app.slug).slice(0, 3);
   const graph = [
     ...pageGraph({ path, name: app.name, description: app.description, type: "ItemPage", trail: [{ name: "Apps", path: "/apps" }] }),

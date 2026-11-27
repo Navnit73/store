@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, CreditCard, LockKeyhole, RefreshCw, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
 import { AppCard } from "@/components/app-card";
@@ -7,13 +8,38 @@ import { FaqList } from "@/components/faq-list";
 import { AppleIcon } from "@/components/icons";
 import { PageShell } from "@/components/page-shell";
 import { PostCard } from "@/components/post-card";
+import { Price } from "@/components/price";
 import { Section } from "@/components/section";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { absoluteUrl, brand } from "@/config/brand";
 import { getApps, getPosts, getSiteFaq } from "@/lib/content";
-import { faqNode, organizationNode, websiteNode } from "@/lib/seo";
+import { faqNode, organizationNode, pageMetadata, websiteNode } from "@/lib/seo";
 
 const HOME_FAQS = 6;
+
+/**
+ * Home page SEO follows a compact-keyword approach: target the buyer-intent phrases people search once they know they
+ * want a Mac utility but haven't picked one ("one-time purchase Mac apps", "CleanMyMac alternative no subscription",
+ * "change folder color Mac app"), not broad informational ones. App pages own their own product keywords.
+ */
+const HOME_TITLE = `${brand.name}: One-Time Purchase Mac Apps, No Subscription`;
+const HOME_DESCRIPTION =
+  "Native Mac apps you pay for once: MyMacStorage, a CleanMyMac alternative for disk cleanup, and FolderStudio for custom folder icons. No subscription.";
+
+export const metadata: Metadata = pageMetadata({
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  path: "/",
+  keywords: [
+    "one-time purchase mac apps",
+    "mac apps no subscription",
+    "cleanmymac alternative no subscription",
+    "mac storage cleaner one-time purchase",
+    "disk space analyzer mac",
+    "change folder color mac app",
+    "custom folder icons mac",
+  ],
+});
 
 export default function Home() {
   const apps = getApps();
@@ -27,8 +53,8 @@ export default function Home() {
       "@type": "WebPage",
       "@id": `${brand.url}/#webpage`,
       url: brand.url,
-      name: brand.name,
-      description: brand.description,
+      name: HOME_TITLE,
+      description: HOME_DESCRIPTION,
       isPartOf: { "@id": `${brand.url}/#website` },
       inLanguage: "en",
     },
@@ -45,16 +71,22 @@ export default function Home() {
     <PageShell graph={graph}>
       <Hero apps={apps.slice(0, 4)} />
       <Promises />
-      <Section id="apps" eyebrow="The apps" title="Everything we make." subtitle="Each app solves one problem on your Mac, and solves it properly.">
+      <Section
+        id="apps"
+        eyebrow="The apps"
+        title="Pay-once Mac utilities for storage and Finder."
+        subtitle="Each app solves one problem on your Mac, solves it properly, and is yours after a single payment."
+      >
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map((app) => (
             <AppCard key={app.slug} app={app} />
           ))}
         </div>
       </Section>
+      <UseCases apps={apps} />
       <Principles />
       {posts.length > 0 && (
-        <Section eyebrow="From the blog" title="Tips for a calmer Mac." subtitle="Guides, release notes and how-tos from the team.">
+        <Section eyebrow="From the blog" title="Guides to free up space and organize Finder." subtitle="How-tos, fixes and release notes from the people who build the apps.">
           <div className="grid gap-4 md:grid-cols-3">
             {posts.map((post) => (
               <PostCard key={post.slug} post={post} />
@@ -77,7 +109,7 @@ export default function Home() {
                 <span aria-hidden className="h-px w-5 bg-lime-600" />
               </p>
               <h2 className="text-[clamp(1.85rem,6.4vw,3rem)] leading-[1.08] font-bold tracking-tight text-balance">
-                Questions, answered.
+                Questions about buying our Mac apps.
               </h2>
               <p className="mx-auto mt-4 max-w-md leading-relaxed text-pretty text-gray-500 lg:mx-0">
                 More in the{" "}
@@ -101,7 +133,7 @@ export default function Home() {
         </section>
       )}
       <Cta
-        title="Hear about new apps first."
+        title="Hear about new Mac apps first."
         body="One short email when we ship something new. Nothing else."
         action={<SubscribeForm dark />}
       />
@@ -126,14 +158,14 @@ function Hero({ apps }: { apps: ReturnType<typeof getApps> }) {
         </p>
 
         <h1 className="mt-5 text-[clamp(2.3rem,10.5vw,3.4rem)] leading-[1.02] font-bold tracking-[-0.035em] text-balance text-black sm:mt-6 sm:text-6xl lg:text-[4.6rem]">
-          Small apps.
+          One-time purchase Mac apps.
           <br />
-          <span className="bg-linear-to-r from-lime-600 to-lime-700 bg-clip-text text-transparent">Big calm for your Mac.</span>
+          <span className="bg-linear-to-r from-lime-600 to-lime-700 bg-clip-text text-transparent">No subscription, ever.</span>
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-gray-600 sm:text-lg">
-          {brand.name} builds focused, native Mac apps that each do <strong className="font-semibold text-black">one job well</strong>.
-          No subscriptions, no accounts, no data leaving your Mac. <strong className="font-semibold text-black">Pay once</strong> and
-          every update is yours.
+          {brand.name} builds native Mac utilities that each do <strong className="font-semibold text-black">one job well</strong>: a
+          disk cleaner that shows exactly what fills your storage, and a folder icon app that makes Finder easy to scan.{" "}
+          <strong className="font-semibold text-black">Pay once</strong>, keep every update, and keep your files on your Mac.
         </p>
 
         <div className="mx-auto mt-7 flex w-full max-w-xs flex-col gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:justify-center">
@@ -196,18 +228,79 @@ function Promises() {
   );
 }
 
+/** Buyer-intent questions, each answered by one app. Headings are the compact keywords; entries for missing apps are skipped. */
+const useCases: { slug: string; title: string; body: string }[] = [
+  {
+    slug: "mymacstorage",
+    title: "A CleanMyMac alternative with no subscription",
+    body: "Most big Mac cleaners now sell yearly plans. MyMacStorage is a one-time purchase that clears caches, duplicates and app leftovers, and moves everything to the Trash so any cleanup can be undone.",
+  },
+  {
+    slug: "mymacstorage",
+    title: "A disk space analyzer that names System Data",
+    body: "One scan maps your whole drive and names every slice of the macOS storage bar, including System Data. Your biggest files and folders rise to the top, so you know what to delete first.",
+  },
+  {
+    slug: "folderstudio",
+    title: "An app to change folder colors and icons on Mac",
+    body: "macOS makes you restyle folders one at a time. FolderStudio gives you 322 ready-made icons, 250 emoji, SVG emblems and your own photos, then applies them in Finder, or to many folders at once.",
+  },
+];
+
+function UseCases({ apps }: { apps: ReturnType<typeof getApps> }) {
+  const items = useCases.flatMap((u) => {
+    const app = apps.find((a) => a.slug === u.slug);
+    return app ? [{ ...u, app }] : [];
+  });
+  if (!items.length) return null;
+  return (
+    <Section
+      eyebrow="Find your app"
+      title="The Mac app you were searching for."
+      subtitle="Already know what you need? Here's which app does it, and what it costs."
+      className="bg-gray-50"
+    >
+      <div className="grid gap-4 md:grid-cols-3">
+        {items.map(({ title, body, app }) => (
+          <article key={title} className="flex flex-col rounded-3xl bg-white p-6 ring-1 ring-gray-200 sm:p-7">
+            <div className="flex items-center gap-3">
+              <AppIcon name={app.name} icon={app.icon} size="sm" />
+              <span className="text-sm font-semibold text-lime-700">{app.name}</span>
+            </div>
+            <h3 className="mt-5 text-lg leading-snug font-bold tracking-tight text-balance">{title}</h3>
+            <p className="mt-2 flex-1 leading-relaxed text-pretty text-gray-600">{body}</p>
+            <div className="mt-6 flex items-center justify-between border-t border-gray-200 pt-4 text-sm">
+              <span className="font-semibold text-black">
+                {app.status === "coming-soon" ? "Coming soon" : <Price prices={app.pricing.prices} />}
+                {app.status !== "coming-soon" && app.pricing.type !== "free" && <span className="font-normal text-gray-500"> once</span>}
+              </span>
+              <Link href={`/apps/${app.slug}`} className="font-medium text-lime-700 underline-offset-4 hover:underline">
+                See {app.name} &rarr;
+              </Link>
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 const principles: { icon: LucideIcon; title: string; body: string }[] = [
   { icon: Sparkles, title: "Truly native", body: "Built for macOS with Apple's own frameworks. Fast to launch, light on battery, at home in your menu bar and Dock." },
   { icon: LockKeyhole, title: "Private by default", body: "Your files never leave your Mac. The only thing that talks to our servers is your licence check." },
-  { icon: CreditCard, title: "Pay once, keep it", body: "One price per app with every future update included. No subscription, no renewal reminders." },
-  { icon: RefreshCw, title: "Always improving", body: "Updates arrive inside each app. Release notes live on the blog and in every app's docs." },
-  { icon: ShieldCheck, title: "Safe to try", body: `Changed your mind? Ask within ${brand.refundDays} days for a full refund, no questions asked.` },
+  { icon: CreditCard, title: "Pay once, keep it forever", body: "One price per app with every future update included. No subscription, no renewal reminders." },
+  { icon: RefreshCw, title: "Free updates included", body: "Updates arrive inside each app. Release notes live on the blog and in every app's docs." },
+  { icon: ShieldCheck, title: `${brand.refundDays}-day refund`, body: `Changed your mind? Ask within ${brand.refundDays} days for a full refund, no questions asked.` },
   { icon: BadgeCheck, title: "Real support", body: "Email reaches the people who build the apps. Most questions get an answer within a day." },
 ];
 
 function Principles() {
   return (
-    <Section eyebrow="How we build" title="Every app, the same promises." subtitle="Whichever app you pick, you get the same care.">
+    <Section
+      eyebrow="How we build"
+      title="Mac apps without a subscription, an account or uploads."
+      subtitle="Whichever app you pick, you get the same promises."
+    >
       <div className="grid gap-px overflow-hidden rounded-3xl bg-gray-200 ring-1 ring-gray-200 sm:grid-cols-2 lg:grid-cols-3">
         {principles.map(({ icon: Icon, title, body }) => (
           <div key={title} className="bg-white p-6 sm:p-8">

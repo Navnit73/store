@@ -6,6 +6,8 @@ updated: 2026-11-24
 author: The Macnestt team
 tags: [Guides, Storage]
 app: mymacstorage
+seo:
+  title: "How to Free Up Space on Mac Safely (Step by Step)"
 ---
 
 A full disk slows macOS down, blocks updates and stops apps from saving. The fix is simple: **find what fills the disk first, then clear it in order of size.**

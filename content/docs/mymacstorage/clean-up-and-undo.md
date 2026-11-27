@@ -21,3 +21,7 @@ Open **History** and click **Undo** next to any cleanup. Every file goes back to
 ## Duplicates
 
 **Duplicates** matches files byte for byte, never just by name. For each set, pick which copy to keep; the rest move to the Trash.
+
+## Related guide
+
+Want to know what else is safe to clear? Read [how to free up space on a Mac](/blog/how-to-free-up-space-on-mac).
