@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/apps/[slug]/docs"
   if (!app) return {};
   return pageMetadata({
     title: `${app.name} Documentation`,
-    description: `How to install, activate and use ${app.name} on your Mac, with step-by-step guides and fixes for common problems.`,
+    description: `How to install, set up and use ${app.name} on your Mac, with step-by-step guides and fixes for common problems.`,
     path: `/apps/${app.slug}/docs`,
     image: app.ogImage ?? undefined,
   });
@@ -33,7 +33,7 @@ export default async function AppDocsIndex({ params }: PageProps<"/apps/[slug]/d
   const sections = docSections(app.slug);
   const path = `/apps/${app.slug}/docs`;
   const name = `${app.name} Documentation`;
-  const description = `How to install, activate and use ${app.name} on your Mac, with step-by-step guides and fixes for common problems.`;
+  const description = `How to install, set up and use ${app.name} on your Mac, with step-by-step guides and fixes for common problems.`;
   const trail = [
     { name: "Apps", path: "/apps" },
     { name: app.name, path: `/apps/${app.slug}` },
@@ -45,7 +45,7 @@ export default async function AppDocsIndex({ params }: PageProps<"/apps/[slug]/d
         <Breadcrumbs trail={trail} current="Docs" />
         <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">{name}</h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-pretty text-gray-500">
-          Everything you need to install, activate and use {app.name}.
+          Everything you need to install, set up and use {app.name}.
         </p>
         {sections.map((section) => (
           <section key={section.title} className="mt-10">

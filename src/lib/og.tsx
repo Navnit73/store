@@ -13,7 +13,13 @@ export function iconDataUri(icon: string | null | undefined) {
   if (/^https?:/.test(icon)) return icon;
   const file = path.join(process.cwd(), "public", icon);
   if (!fs.existsSync(file)) return null;
-  const type = icon.endsWith(".svg") ? "image/svg+xml" : icon.endsWith(".png") ? "image/png" : "image/jpeg";
+  const type = icon.endsWith(".svg")
+    ? "image/svg+xml"
+    : icon.endsWith(".png")
+      ? "image/png"
+      : icon.endsWith(".webp")
+        ? "image/webp"
+        : "image/jpeg";
   return `data:${type};base64,${fs.readFileSync(file).toString("base64")}`;
 }
 

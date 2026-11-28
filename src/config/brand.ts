@@ -10,7 +10,7 @@ export const brand = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://macnestt.com").replace(/\/$/, ""),
   tagline: "Small, focused apps for your Mac.",
   description:
-    "Macnestt makes one-time purchase Mac apps that do one job well: MyMacStorage for disk cleanup and FolderStudio for custom folder icons. No subscription, every update included.",
+    "Macnestt makes one-time purchase Mac apps that do one job well: MyMacStorage for disk cleanup, FolderStudio for custom folder icons, and Batchcraft for bulk file renaming. No subscription, every update included.",
   supportEmail: "support@macnestt.com",
   /** Days a buyer has to ask for a refund. */
   refundDays: 2,

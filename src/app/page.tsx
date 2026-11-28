@@ -24,7 +24,7 @@ const HOME_FAQS = 6;
  */
 const HOME_TITLE = `${brand.name}: One-Time Purchase Mac Apps, No Subscription`;
 const HOME_DESCRIPTION =
-  "Native Mac apps you pay for once: MyMacStorage, a CleanMyMac alternative for disk cleanup, and FolderStudio for custom folder icons. No subscription.";
+  "Native Mac apps you pay for once: MyMacStorage for disk cleanup, FolderStudio for custom folder icons, and Batchcraft for bulk file renaming. No subscription.";
 
 export const metadata: Metadata = pageMetadata({
   title: HOME_TITLE,
@@ -38,6 +38,8 @@ export const metadata: Metadata = pageMetadata({
     "disk space analyzer mac",
     "change folder color mac app",
     "custom folder icons mac",
+    "bulk file renamer mac",
+    "batch rename files mac",
   ],
 });
 
@@ -74,7 +76,7 @@ export default function Home() {
       <Section
         id="apps"
         eyebrow="The apps"
-        title="Pay-once Mac utilities for storage and Finder."
+        title="Pay-once Mac utilities for storage, Finder and file names."
         subtitle="Each app solves one problem on your Mac, solves it properly, and is yours after a single payment."
       >
         <div
@@ -173,7 +175,8 @@ function Hero({ apps }: { apps: ReturnType<typeof getApps> }) {
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-pretty text-gray-600 sm:text-lg">
           {brand.name} builds native Mac utilities that each do <strong className="font-semibold text-black">one job well</strong>: a
-          disk cleaner that shows exactly what fills your storage, and a folder icon app that makes Finder easy to scan.{" "}
+          disk cleaner that shows exactly what fills your storage, a folder icon app that makes Finder easy to scan, and a bulk
+          file renamer with live preview and undo.{" "}
           <strong className="font-semibold text-black">Pay once</strong>, keep every update, and keep your files on your Mac.
         </p>
 
