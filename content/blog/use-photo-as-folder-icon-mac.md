@@ -2,7 +2,7 @@
 title: How to Use a Photo as a Folder Icon on Mac (PNG, JPG, HEIC, ICNS)
 description: Turn any photo or PNG into a Mac folder icon. Step-by-step with Preview and Get Info, plus an easier way with FolderStudio, background removal and .icns tips.
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Guides, Customization]
 app: folderstudio
@@ -77,6 +77,23 @@ Check how the icon looks at Finder sizes before you apply it. FolderStudio's Cus
 1. Select the folder and press Command-I.
 2. Click the small icon at the top left of the Info window.
 3. Press **Delete** (or choose **Edit > Cut**).
+
+## Troubleshooting a photo folder icon
+
+- **Paste is greyed out:** click the small icon at the top left of the Info window, not the large preview, and make sure you copied from inside Preview.
+- **The photo looks tiny or lost in a square:** folder icons are small. Crop tightly to the subject before copying.
+- **A white or coloured box around the picture:** the image has a solid background. Use a PNG with a transparent background, or remove the background first.
+- **The old icon still shows:** Finder caches icons. Close and reopen the window, or relaunch Finder.
+- **The photo disappears in a cloud folder:** some sync services do not keep custom folder icons. Reapply it, or use a local folder.
+
+## Pre-flight checklist for a photo icon
+
+1. Crop to a square so the subject is centred.
+2. Keep one clear subject and avoid text that is too small to read.
+3. Use a transparent PNG if you do not want a square edge.
+4. Test it on one folder before you do the rest.
+
+Want something other than a photo? See [how to change folder icons on Mac](/blog/how-to-change-folder-icons-on-mac) for every method.
 
 ## Frequently asked questions
 

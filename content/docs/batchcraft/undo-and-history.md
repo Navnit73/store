@@ -3,7 +3,7 @@ title: Undo and history
 description: How Batchcraft records every rename, how to undo one, and what to do when a file has moved since.
 section: Guides
 order: 5
-updated: 2026-11-28
+updated: 2026-12-21
 ---
 
 ## Undo the last rename
@@ -50,3 +50,7 @@ If a target name already exists on disk, Batchcraft stops at that file instead o
 ## A safe habit
 
 Preview first, rename second, undo if needed. Keep a backup of irreplaceable folders before a large metadata rename, just as you would before any batch operation.
+
+## Next steps
+
+Back to [Quick start: your first batch](/apps/batchcraft/docs/quick-start), or see [Troubleshooting](/apps/batchcraft/docs/troubleshooting) if Undo does not appear.

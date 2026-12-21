@@ -2,7 +2,7 @@
 title: Best Bulk File Renamer for Mac in 2026
 description: We compare Batchcraft, Batchio, Renamer, Name Mangler, A Better Finder Rename, Finder and Terminal for bulk renaming on macOS — pricing, preview, undo and metadata.
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Comparison, Mac apps]
 app: batchcraft
@@ -138,6 +138,27 @@ Whatever tool you choose, do three things before a large rename:
 3. **Know how to undo** before you start.
 
 Batchcraft was built around those three habits. If you want to see the workflow, read [how to batch rename files on Mac](/blog/how-to-batch-rename-files-mac) or the [quick start guide](/apps/batchcraft/docs/quick-start).
+
+## Which one fits your job
+
+| Your situation | Where to look |
+|---|---|
+| A few dozen files, simple prefix or number | Finder is enough |
+| A repeatable script | Terminal, with a dry run first |
+| Photos named from capture date or camera | A renamer that reads EXIF, such as Batchcraft |
+| Mixed folders where only some files should change | A tool with per-rule filters |
+| You are nervous about mistakes | A tool with full preview and undo |
+
+## Questions to ask before you pick
+
+1. **Can I see every new name before I commit?** A single example is not a preview.
+2. **Is there undo?** Finder and Terminal have none.
+3. **Does it warn about duplicate names?** Check what happens if a target already exists.
+4. **Can it limit a rule to some files?** This matters for mixed folders.
+5. **Does it read metadata?** Needed for photos, music or video.
+6. **How is it priced?** One-time, subscription or free tier. Prices change, so check the listing.
+
+Whichever you pick, try it on a copy of the folder first. For the steps and recipes, see [how to batch rename files on Mac](/blog/how-to-batch-rename-files-mac).
 
 ## Frequently asked questions
 

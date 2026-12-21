@@ -2,7 +2,7 @@
 title: "ClipDock vs Paste: Subscription or One-Time Clipboard Manager?"
 description: ClipDock vs Paste for Mac clipboard history. We compare pricing model, iCloud sync, pinboards, privacy, plain-text paste and queue mode so you can pick the right one.
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Comparison, Clipboard]
 app: clipdock
@@ -60,6 +60,15 @@ A subscription is a fair model when it funds sync infrastructure and ongoing mul
 
 - Pick **Paste** if you need iPhone and iPad sync or shared pinboards.
 - Pick **ClipDock** if you work on a Mac, want to pay once and want your history to stay local.
+
+## Questions to ask before you switch
+
+- **Do I actually use sync?** Check whether you have pasted something from your iPhone or iPad in the last month. If not, sync may not be worth paying for.
+- **Which devices need my history?** ClipDock is Mac only, so a second Mac is not covered by it.
+- **How long will I use it?** Work out the cost over three or five years using the current prices.
+- **What am I copying?** If it includes credentials or client data, think about whether you want that history in a cloud account.
+
+For a wider view of the options, see the [best clipboard manager for Mac](/blog/best-clipboard-manager-mac) roundup.
 
 ## Frequently asked questions
 

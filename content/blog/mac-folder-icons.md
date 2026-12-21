@@ -2,7 +2,7 @@
 title: "Mac Folder Icons: 322 Ready-Made Icons for Any Folder"
 description: Browse 322 Mac folder icons in six styles, or build your own with emoji and SVG emblems. Apply to any folder in Finder in one click. No icon-pack hunting.
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Icons, Customization]
 app: folderstudio
@@ -70,6 +70,22 @@ If you only need a colour, symbol or emoji and run macOS Tahoe 26 or later, Find
 ## Which Macs does it support?
 
 FolderStudio runs on macOS 14 Sonoma or later, on Apple silicon and Intel, and works fully offline. Only licence activation needs the internet.
+
+## Common problems with Mac folder icons
+
+| Problem | Fix |
+|---|---|
+| The old icon still shows after applying | Finder caches icons. Close and reopen the window, or hold Option, right-click the Finder icon in the Dock and choose **Relaunch**. |
+| "You don't have permission" | Pick a folder inside your home folder. Folders that belong to macOS or another user cannot be customised. |
+| The icon vanishes in a cloud folder | Some sync services do not keep custom folder icons. Reapply it, or style a local folder instead. |
+| An icon looks too busy at small sizes | Switch to the Minimal or Professional style, or try it in light and dark Finder before applying. |
+
+## A quick way to pick icons for a whole folder tree
+
+1. Decide what the icon should tell you: project type, client or status.
+2. Choose one style and stick to it, so the folders look like a set.
+3. Use a different icon only where you need to spot a folder fast, such as active projects.
+4. Save the finished look in My Designs so you can reapply it to new folders later.
 
 ## Frequently asked questions
 

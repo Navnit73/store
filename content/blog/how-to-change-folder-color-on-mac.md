@@ -2,7 +2,7 @@
 title: How to Change Folder Color on Mac (Built-In, Preview and App Methods)
 description: Change the colour of a folder on your Mac with Finder's built-in colours, the Preview trick, or an app. Includes pink, green and colour-coding ideas.
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Guides, Customization]
 app: folderstudio
@@ -70,6 +70,23 @@ People often search for a specific shade, such as a pink Mac folder or a green f
 1. Select the folder and press Command-I.
 2. Click the small icon at the top left of the Info window.
 3. Press **Delete**.
+
+## If the folder color will not change
+
+- **No Customize Folder option?** It needs macOS Tahoe 26 or later. On older versions use the Preview method above.
+- **Folder is greyed out or refuses the change?** Apple does not let you customise folders that come with your Mac, such as Applications, Library, System and Users. Colour a folder you created instead.
+- **Old colour still showing?** Finder caches icons. Close and reopen the Finder window, or relaunch Finder.
+- **Colour disappears in a cloud folder?** Some sync services do not keep custom folder icons. Reapply it, or colour a local folder.
+- **Preview paste shows a generic image?** You clicked the large preview in Get Info. Click the small icon at the top left, then paste.
+
+## Quick colour-coding checklist
+
+1. Write down the three to five meanings you need, such as active, waiting and done.
+2. Assign one colour to each and keep a note of it.
+3. Colour the top-level folders first. Subfolders can stay default.
+4. Review once a month and recolour anything that has changed status.
+
+For ready-made looks you can apply in one click, see [Mac folder icons](/blog/mac-folder-icons).
 
 ## Frequently asked questions
 

@@ -2,7 +2,7 @@
 title: "ClipDock vs Maccy: Which Mac Clipboard Manager Should You Use?"
 description: An honest comparison of ClipDock and Maccy for Mac clipboard history, covering price, privacy, search, plain-text paste, queue mode, pinboards and who each one suits.
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Comparison, Clipboard]
 app: clipdock
@@ -64,6 +64,12 @@ Both apps keep your history on your Mac. ClipDock adds automatic masking and exp
 - Pick **ClipDock** if you paste a lot of mixed content, fill forms or spreadsheets, reuse snippets, or want automatic protection for sensitive copies.
 
 Not sure? Read [how clipboard history works on Mac](/apps/clipdock) and the [refund policy](/refund-policy) first, then try the one that matches your workflow.
+
+## Running both while you decide
+
+You do not have to commit on day one. Install both, give each a different shortcut, and use them for a few days on real work. Watch for the moments you wish your clipboard could do more, such as pasting several items in order or keeping a card number out of history. If those moments never come, Maccy is probably enough. If they do, that is the case for trying ClipDock. Quit the one you are not testing so two apps are not recording every copy.
+
+For background on what the built-in macOS options cover, see [clipboard history on Mac](/blog/clipboard-history-mac) and the wider [best clipboard manager roundup](/blog/best-clipboard-manager-mac).
 
 ## Frequently asked questions
 

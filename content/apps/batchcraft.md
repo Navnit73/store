@@ -10,7 +10,7 @@ requirements: macOS 14 Sonoma or later
 architectures: [Apple silicon, Intel]
 size: 1.9 MB
 released: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-21
 featured: false
 order: 3
 status: available
@@ -202,3 +202,17 @@ Batchcraft 0.2 renames files. It does **not** rename folders, read audio or vide
 - [Rename photos from EXIF](/apps/batchcraft/docs/rename-photos-by-exif)
 - [Undo and history](/apps/batchcraft/docs/undo-and-history)
 - [Troubleshooting](/apps/batchcraft/docs/troubleshooting)
+
+## Who it's for, and who it's not for
+
+**A good fit if** you rename files in batches and want to see the result first: photo shoots, invoices, exports, downloads, or any folder where names follow a pattern.
+
+**Probably not for you if** you need to rename folders, edit audio or video tags, or watch a folder and rename automatically. Those are not in Batchcraft 0.2. For a handful of files, Finder's built-in rename is enough.
+
+## Before your first big batch
+
+- Start with a copy of a few files to learn how the rules stack. Rules run from top to bottom.
+- Watch the preview colours: green rows will change, muted rows will not, orange rows have a conflict to fix.
+- If a result is not what you wanted, press **Command-Shift-Z** or open **History** to undo.
+
+Batchcraft is sold directly rather than through the App Store, so macOS asks you to confirm the first launch with **Open Anyway**. The [installation guide](/apps/batchcraft/docs/installation) and [troubleshooting guide](/apps/batchcraft/docs/troubleshooting) cover it.

@@ -3,7 +3,7 @@ title: Install Batchcraft
 description: Download, install and open Batchcraft on your Mac for the first time.
 section: Getting started
 order: 1
-updated: 2026-11-28
+updated: 2026-12-21
 ---
 
 ## Requirements
@@ -50,3 +50,7 @@ Quit Batchcraft, then drag it from Applications to the Trash. To remove saved pr
 
 - Presets and history: `~/Library/Application Support/Batchcraft`
 - No files are copied or uploaded by the app
+
+## Next steps
+
+Open [Quick start: your first batch](/apps/batchcraft/docs/quick-start) and rename a few copies of test files first.

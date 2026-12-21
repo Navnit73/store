@@ -3,7 +3,7 @@ title: Rename photos by EXIF date
 description: Use the camera's capture date, camera and lens to name a whole shoot, with a sequence and a fallback for missing metadata.
 section: Guides
 order: 4
-updated: 2026-11-28
+updated: 2026-12-21
 ---
 
 ## Why not use the file date?
@@ -55,3 +55,7 @@ The rename is one operation. Press **Command-Shift-Z** to undo it, or open **His
 - [Rename photos by date on Mac](/blog/rename-photos-by-date-mac)
 - [Every rule and how filters work](/apps/batchcraft/docs/rules-and-filters)
 - [Undo and history](/apps/batchcraft/docs/undo-and-history)
+
+## Tip
+
+Try the shoot rename on a copy of a few photos first. Once the preview looks right, save the chain with **Presets → Save Preset…** and reuse it on the next shoot. The sidebar also has a built-in template, **Photos: EXIF date + sequence**, as a starting point.

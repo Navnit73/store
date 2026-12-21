@@ -2,7 +2,7 @@
 title: Best Clipboard Manager for Mac in 2026
 description: ClipDock, Maccy, Paste, CopyClip 2 and the built-in macOS clipboard compared on price, privacy, search, images and files, queue mode and who each suits.
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Comparison, Clipboard]
 app: clipdock
@@ -62,6 +62,18 @@ It holds one item. Universal Clipboard moves that single item between your Apple
 - **Everything synced across devices:** Paste.
 - **Basic text history, older Mac:** CopyClip 2.
 - **Local-only, queue mode, snippets and sensitive-data protection:** ClipDock.
+
+## Before you buy: a quick trial checklist
+
+Most clipboard managers offer a trial or a refund window, so test with your own work for a day or two:
+
+- Copy a password from your password manager and check it is not kept in the history.
+- Copy a screenshot and a file, and see whether they show up as more than text.
+- Search for something you copied an hour ago, then something from yesterday.
+- Change the shortcut to one you can press without thinking, and confirm no other app steals it.
+- Check how the history is cleared: by count, by age, or only by hand.
+
+If you are new to the idea, [how to see clipboard history on Mac](/blog/clipboard-history-mac) explains what the built-in options can and cannot do before you install anything.
 
 ## Frequently asked questions
 

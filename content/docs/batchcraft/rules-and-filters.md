@@ -3,7 +3,7 @@ title: Every rule and how filters work
 description: What each of the eleven rename rules does, how rule chains run, and how to filter a rule to some files only.
 section: Guides
 order: 3
-updated: 2026-11-28
+updated: 2026-12-21
 ---
 
 ## Rules run in a chain
@@ -82,3 +82,13 @@ For a mixed camera import:
 4. Filter rule 3 to **Extension is** `jpg, heic`
 
 The result is `2026-03-26 Canon EOS R5 001.jpg` for each photo, while any PDFs in the folder are untouched.
+
+## Tips
+
+- Build a chain one rule at a time and turn rules off with their switch to see what each one does.
+- Order matters. Clean the name first, then add dates and numbering.
+- Filters look at the original name, so to match a file before it is renamed, filter on that original name.
+
+## Next steps
+
+Put this into practice with [Quick start: your first batch](/apps/batchcraft/docs/quick-start), or see [Undo and history](/apps/batchcraft/docs/undo-and-history) for reversing a batch.

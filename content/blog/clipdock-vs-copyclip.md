@@ -2,7 +2,7 @@
 title: "ClipDock vs CopyClip: Which Mac Clipboard Manager Is Better?"
 description: ClipDock vs CopyClip 2 for Mac. We compare content types, search, pinning, plain-text paste, privacy and queue mode to help you choose a clipboard manager.
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Comparison, Clipboard]
 app: clipdock
@@ -53,6 +53,17 @@ Listings change. Verify current details before you buy.
 
 - Pick **CopyClip 2** for a basic, low-cost text history, or if you are on macOS 11 to 13.
 - Pick **ClipDock** if you copy images and files, need filtering and privacy controls, or paste a lot of repetitive data.
+
+## Switching from CopyClip
+
+If you decide to move, a short checklist helps:
+
+1. Install ClipDock alongside CopyClip and try it for a day, since it needs macOS 14 or later.
+2. Set the ClipDock shortcut so it does not clash with the one CopyClip uses.
+3. Quit CopyClip from the menu bar once you are happy, so the two do not both record your copies.
+4. Pin the text you reuse most so it is easy to find.
+
+New to clipboard managers in general? [How to see clipboard history on Mac](/blog/clipboard-history-mac) covers the built-in options and what a manager adds.
 
 ## Frequently asked questions
 

@@ -2,7 +2,7 @@
 title: How to Batch Rename Files on Mac
 description: Three ways to rename multiple files on macOS — Finder's built-in tool, Terminal, and a bulk renamer with live preview and undo — with recipes for prefixes, numbers, dates and extensions.
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-21
 author: The Macnestt team
 tags: [How-to, Finder]
 app: batchcraft
@@ -157,6 +157,24 @@ Before any large batch:
 - Check the extension is still correct.
 - Know how to undo before you start.
 - For photos, confirm the camera's date and time zone were right.
+
+## Common batch rename problems and fixes
+
+| Problem | Fix |
+|---|---|
+| Finder shows only one example name | Test on two or three copies first, since Finder gives no full preview. |
+| Files are numbered in the wrong order | Numbering follows the current list order. Sort before you number. |
+| The extension changed or vanished | Check the extension after a Terminal rename. In Batchcraft only the **Change Extension** rule touches it. |
+| A name already exists | Batchcraft stops at that file rather than overwriting. Adjust the rule or add numbering. |
+| Rename button is disabled in Batchcraft | Look at the status bar for **0 to rename** or an unresolved conflict. |
+| A rule changes nothing | Check the rule's switch and filter. A filter such as **Extension is** `jpg` excludes other files. |
+
+## What to do if a rename went wrong
+
+1. Stop and do not run another batch on the same files.
+2. In Batchcraft, press **Command-Shift-Z** or undo the batch from **History**.
+3. In Finder or Terminal there is no undo, so restore from a backup or rename the files back by hand.
+4. For next time, see the [troubleshooting guide](/apps/batchcraft/docs/troubleshooting).
 
 ## Frequently asked questions
 

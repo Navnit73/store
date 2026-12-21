@@ -3,7 +3,7 @@ title: Troubleshooting
 description: Fixes for files that do not appear, previews that do not change, conflicts, extension surprises and permission prompts.
 section: Troubleshooting
 order: 6
-updated: 2026-11-28
+updated: 2026-12-21
 ---
 
 ## No files appear when I add a folder
@@ -63,3 +63,7 @@ Undo only appears when there is an operation to reverse. If a file was moved or 
 ## Still stuck?
 
 Email [support@macnestt.com](mailto:support@macnestt.com) with your macOS version, Batchcraft version (Batchcraft → About), the rule chain you used and a screenshot of the preview. Do not send the files themselves.
+
+## Next steps
+
+Back to [Quick start: your first batch](/apps/batchcraft/docs/quick-start) or [Every rule and how filters work](/apps/batchcraft/docs/rules-and-filters).

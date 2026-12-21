@@ -9,7 +9,7 @@ version: "1.0"
 requirements: macOS 14 Sonoma or later
 architectures: [Apple silicon, Intel]
 released: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-21
 featured: false
 order: 2
 status: available
@@ -160,3 +160,17 @@ FolderStudio needs macOS 14 Sonoma or later and runs natively on Apple silicon a
 - Colour-coding your folders? See [how to change folder colour on Mac](/blog/how-to-change-folder-color-on-mac).
 - Looking for ideas? Browse the [322 built-in Mac folder icons](/blog/mac-folder-icons).
 - Want your own picture on a folder? Learn [how to use a photo as a folder icon](/blog/use-photo-as-folder-icon-mac).
+
+## Who it's for, and who it's not for
+
+**A good fit if** you manage many folders, such as client work, project trees or photo archives, and want to tell them apart at a glance, or you want a folder look that a colour picker cannot give you.
+
+**Probably not for you if** you only want to recolour a handful of folders. Finder's free Customize Folder option on macOS Tahoe 26 may be enough.
+
+## If something looks wrong
+
+Finder caches icons, so an icon sometimes looks unchanged. Close and reopen the Finder window, or relaunch Finder, and it updates. Some cloud sync services do not keep custom folder icons, so reapply the icon or style a local folder. See the [troubleshooting guide](/apps/folderstudio/docs/troubleshooting) for more.
+
+## Getting it installed
+
+FolderStudio is sold directly rather than through the App Store, so macOS asks you to confirm the first launch with **Open Anyway** in System Settings. The [installation guide](/apps/folderstudio/docs/installation) shows each step, and the [restore guide](/apps/folderstudio/docs/restore-default-icons) covers going back to default icons.

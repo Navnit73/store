@@ -10,7 +10,7 @@ requirements: macOS 14 Sonoma or later
 architectures: [Apple silicon, Intel]
 size: 12 MB
 released: 2026-10-29
-updated: 2026-11-24
+updated: 2026-12-21
 featured: true
 order: 1
 status: available
@@ -122,3 +122,31 @@ System Settings shows a coloured bar and a few vague labels. **MyMacStorage** ta
 | Old `.dmg` and `.pkg` installers | Duplicate photos and downloads |
 
 Want to do it by hand first? Read our guide on [how to free up space on a Mac](/blog/how-to-free-up-space-on-mac).
+
+## How it compares to doing it by hand
+
+System Settings shows the categories but not the files behind them, and Finder cannot sort a whole drive by size or show hidden folders at a glance. You can clear space by hand, but you spend the time hunting. MyMacStorage does the hunting in one scan, then leaves the decision to you.
+
+- **Finding big files:** by hand, you open folders one at a time. Here, Space lists your biggest files and folders first.
+- **Duplicates:** by hand, you compare names and hope. Here, files are matched byte for byte, and you pick which copy to keep.
+- **Leftovers from deleted apps:** by hand, you search Library folders. Here, Applications shows each app's full size plus what it leaves behind.
+- **Getting it wrong:** by hand, a mistaken delete can be permanent. Here, everything goes to the Trash and one click undoes a whole cleanup.
+
+## Who it's for, and who it's not for
+
+**A good fit if** your Mac says the disk is almost full, System Data is huge and unexplained, or you want to review what is safe to clear before anything moves.
+
+**Probably not for you if** you only need to empty the Trash or delete a few files you already know about. Finder does that for free.
+
+## Getting started
+
+1. Install the app and, if macOS asks, use **Open Anyway** once in System Settings, because the app is sold directly rather than through the App Store.
+2. Turn on **Full Disk Access** for MyMacStorage. Without it the scan still works, but System Data stays partly unexplained.
+3. Click **Scan**. A typical Mac takes under a minute.
+4. Review each group in **Cleanup**, tick what you want to clear, and choose **Move to Trash**.
+
+See [Run your first scan](/apps/mymacstorage/docs/first-scan) and [Clean up and undo](/apps/mymacstorage/docs/clean-up-and-undo) for the full walkthrough.
+
+## Your licence
+
+You get your licence key by email from Dodo Payments right after checkout. One key activates both the Mac and Windows versions. To move to a new Mac, deactivate on the old one under **MyMacStorage → Licence…**, then activate on the new one. If you no longer have the old Mac, email us and we will reset it.

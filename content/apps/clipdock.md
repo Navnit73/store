@@ -8,7 +8,7 @@ version: "1.0"
 requirements: macOS 14 Sonoma or later
 architectures: [Apple silicon, Intel]
 released: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-21
 featured: false
 order: 4
 status: available
@@ -175,3 +175,16 @@ New to this? Read [how to see clipboard history on Mac](/blog/clipboard-history-
 ## Moving from Maccy, Paste or CopyClip
 
 Looking for a Maccy alternative or a Paste alternative for Mac? Import your existing history where supported, and keep working without starting over. ClipDock offers a simple mode for beginners and a power mode when you want more control.
+
+## Who it's for, and who it's not for
+
+**A good fit if** you copy and paste all day, such as support replies, code snippets, addresses or form data, and keep losing something you copied a minute ago.
+
+**Probably not for you if** you rarely copy more than one thing at a time. The built-in clipboard holds one item, and that may be all you need.
+
+## Things worth knowing before you buy
+
+- **Pricing:** $9.99 once, with no subscription and no account. History is stored only on your Mac.
+- **Requirements:** macOS 14 Sonoma or later, on Apple silicon or Intel.
+- **Privacy:** password managers are ignored by default, and you can pause capture with one click or clear history every time you quit.
+- **Refunds:** if it is not right for you, email us within 2 days of purchase for a full refund.

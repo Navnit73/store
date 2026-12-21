@@ -3,7 +3,7 @@ title: Install MyMacStorage
 description: Download, install and open MyMacStorage for the first time, including the one-time macOS security step.
 section: Getting started
 order: 1
-updated: 2026-11-24
+updated: 2026-12-21
 ---
 
 ## Requirements
@@ -36,3 +36,15 @@ This removes the download flag so the warning is not shown:
 ```bash
 xattr -dr com.apple.quarantine /Applications/MyMacStorage.app
 ```
+
+## Before you start
+
+Keep the DMG from your purchase email somewhere safe. You will need it again if you reinstall macOS or move to a new Mac, and the same link covers updates.
+
+## Check it worked
+
+Once MyMacStorage opens, you should see the welcome window with **Enter licence key**. If it closes straight away or never appears, repeat the **Open Anyway** step above.
+
+## Next steps
+
+Activate the app with [Activate your licence](/apps/mymacstorage/docs/activate-licence), then run [your first scan](/apps/mymacstorage/docs/first-scan).

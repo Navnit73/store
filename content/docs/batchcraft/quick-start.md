@@ -3,7 +3,7 @@ title: "Quick start: your first batch"
 description: Add files, build a rule, check the preview and rename your first batch safely.
 section: Getting started
 order: 2
-updated: 2026-11-28
+updated: 2026-12-21
 ---
 
 ## 1. Add files
@@ -61,3 +61,13 @@ To keep your own chain, choose **Presets → Save Preset…**. Saved presets app
 | Add folder | Command-Shift-O |
 | Rename | Command-R |
 | Undo last rename | Command-Shift-Z |
+
+## Tips
+
+- Practise on a copy of a few files before a large batch.
+- Add rules one at a time and watch the preview after each, so you know which rule changed what.
+- If a row turns orange, check the status bar at the bottom before changing rules.
+
+## Next steps
+
+See [Every rule and how filters work](/apps/batchcraft/docs/rules-and-filters), then [Rename photos by EXIF date](/apps/batchcraft/docs/rename-photos-by-exif). If something looks off, read [Troubleshooting](/apps/batchcraft/docs/troubleshooting).

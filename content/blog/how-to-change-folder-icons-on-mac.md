@@ -2,7 +2,7 @@
 title: How to Change Folder Icons on Mac (4 Ways That Work in 2026)
 description: Change a folder icon on your Mac with the built-in Customize Folder tool, Get Info, or an app. Step-by-step for macOS 14 to 26, plus how to restore the default.
 date: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Guides, Customization]
 app: folderstudio
@@ -82,6 +82,25 @@ To restyle many folders in one go, use the **Bulk Editor**. Every design is save
 3. Press **Delete** (or choose **Edit > Cut**).
 
 The folder returns to the standard macOS icon.
+
+## Common problems when changing a folder icon
+
+| What you see | What to do |
+|---|---|
+| Paste is greyed out in Get Info | You clicked the large preview. Click the small icon at the top left of the Info window, then paste. |
+| A generic image icon appears | You copied the file, not the image. Open it in Preview and copy from there. |
+| The new icon does not show | Finder caches icons. Close and reopen the window, or relaunch Finder. |
+| "You don't have permission" | Use a folder you own. System folders such as Applications, Library, System and Users cannot be customised. |
+| The icon disappears in a cloud folder | Some sync services do not keep custom folder icons. Reapply it, or style a local folder instead. |
+
+## Before you change many folders
+
+1. Try the icon on one folder first and check it in a Finder window at normal size.
+2. Pick a naming or colour scheme so the icons mean something.
+3. Keep your source images or .icns files in one place so you can reapply them later.
+4. Remember the way back: Command-I, click the small icon, press Delete.
+
+If you mainly want colour, see [how to change folder colour on Mac](/blog/how-to-change-folder-color-on-mac).
 
 ## Frequently asked questions
 

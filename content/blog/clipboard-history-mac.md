@@ -2,7 +2,7 @@
 title: "Clipboard History on Mac: How to See, Search and Recover What You Copied"
 description: How to see clipboard history on Mac, find previously copied text, set a clipboard shortcut, and choose a clipboard manager, including free options and what each one can and cannot do.
 date: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Guide, Clipboard]
 app: clipdock
@@ -109,6 +109,20 @@ ClipDock stores history only on your Mac with no account or analytics, ignores p
 1. **Install and allow pasting.** [ClipDock](/apps/clipdock) has a four-screen setup. It copies by default; auto-paste is optional.
 2. **Press your shortcut.** Open history from the keyboard or the menu bar icon, with the newest items first.
 3. **Search and paste.** Type to search, then press Enter.
+
+## Common problems and fixes
+
+- **The shortcut does nothing.** Another app has likely claimed the same keys. Change the shortcut in your clipboard manager, or in the app that is using it.
+- **Pasting from history does nothing.** Auto-paste needs a permission in **System Settings, Privacy & Security**. Without it, a manager can still copy the item so you press Command-V yourself. ClipDock copies by default and its Fix-it screen checks permissions for you.
+- **Spotlight shows no clipboard view.** Confirm you are on macOS Tahoe 26 or later and that clipboard history is turned on in Spotlight settings.
+- **A password or token ended up in history.** Delete that one item, and set an ignore list or a short retention limit so it does not happen again.
+- **An older copy is missing.** The history only goes back as far as your item or age limit, and only to when the manager was installed.
+
+## Habits that make clipboard history more useful
+
+- Pin the text you paste every week, such as a support reply or an address, so it never scrolls away.
+- Use plain-text paste when moving text between apps with different styles.
+- Set a retention limit that matches how you work. A few days is enough for most people.
 
 ## Frequently asked questions
 

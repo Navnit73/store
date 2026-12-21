@@ -3,7 +3,7 @@ title: Change a folder icon
 description: Pick an icon from the library, add an emoji, build your own, or use a photo, then apply it to a folder.
 section: Using FolderStudio
 order: 2
-updated: 2026-11-27
+updated: 2026-12-21
 ---
 
 Every design ends the same way: click **Apply to Folder…** and choose the folder. Finder shows the new icon straight away.
@@ -44,3 +44,15 @@ Open **Bulk Editor** to apply one design to several folders in one go.
 
 - [How to change folder color on Mac](/blog/how-to-change-folder-color-on-mac)
 - [How to use a photo as a folder icon on Mac](/blog/use-photo-as-folder-icon-mac)
+
+## Tips
+
+- Start with one test folder, such as a new empty one, before styling anything important.
+- Use **Finder Preview** in light and dark, so the icon reads well in both.
+- For a clean look across many folders, pick one style and change only the colour or emoji.
+- Use **Save** to keep a design in My Designs, so you can reuse it later.
+
+## If something looks wrong
+
+- The icon did not change in Finder: see [Troubleshooting](/apps/folderstudio/docs/troubleshooting).
+- You want the standard icon back: see [Restore icons and back up designs](/apps/folderstudio/docs/restore-default-icons).

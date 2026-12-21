@@ -2,7 +2,7 @@
 title: Rename Photos by Date on Mac
 description: Why the file date is often wrong, how to rename photos by EXIF date taken, and a safe batch workflow for JPEG, HEIC and RAW files on macOS.
 date: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-21
 author: The Macnestt team
 tags: [Photos, How-to]
 app: batchcraft
@@ -127,6 +127,26 @@ Non-image files in the same folder are left unchanged. Photos without the reques
 - **Keep a backup** of irreplaceable shoots. Any batch tool deserves that courtesy.
 
 If something looks wrong, undo the batch and adjust the rule. Nothing is permanent until you rename, and even then History has the last 100 operations.
+
+## If the names look wrong
+
+| What you see | Likely cause and fix |
+|---|---|
+| A date from 1970 or 1904 | The camera clock was wrong or the file has no date. Check the photo in Get Info or use a fallback. |
+| Every date is off by the same amount | The camera clock or time zone was wrong. Fix it with a **Find & Replace** or **Range** rule. |
+| Some files show `undated` | Screenshots and exported images often have no capture date. Set a fallback, or use **Date Insertion** with the modified date. |
+| Sequence numbers are in the wrong order | Numbering follows the list order. Sort the files first. |
+| Rename is blocked | A target name already exists. Fix the conflict in the preview. |
+
+## A quick checklist before you rename a shoot
+
+1. Check one photo's capture date in Get Info.
+2. Pick a format that sorts well, such as `yyyy-MM-dd`.
+3. Use three digits if you have more than 99 photos.
+4. Check the preview for every file, then rename.
+5. Keep the original folder until you are happy.
+
+If you want to compare tools first, see the [best bulk file renamer for Mac](/blog/best-bulk-file-renamer-mac).
 
 ## Frequently asked questions
 
